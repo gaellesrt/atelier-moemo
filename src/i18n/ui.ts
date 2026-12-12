@@ -94,6 +94,11 @@ const fr = {
     pernod: 'directions financières alignées sur un même domaine',
     lbc: 'domaines structurés et un modèle opérationnel',
     ima: 'livre blanc, accessible ici',
+    also: 'Et aussi',
+    bank: 'un groupe bancaire européen',
+    quote: "Gaëlle a ce que peu de gens ont : elle maîtrise la gouvernance, le produit, la data et le business, et surtout la façon dont ils s'articulent. Elle ne part jamais d'une solution. Elle part du business et, avec une rigueur remarquable qui n'est jamais purement technique, elle descend des priorités stratégiques jusqu'aux fondations data. Cette hauteur de vue fait d'elle une interlocutrice exigeante, qui challenge mes approches et m'ouvre à de nouvelles façons de penser. J'en ressors toujours grandi. Et c'est un vrai plaisir de travailler avec elle tant elle a d'énergie",
+    quoteBy: 'VP Data',
+    quoteLabel: 'Témoignage client',
   },
   contact: {
     sub: 'Des domaines clairs. Une data utile. Un contexte partagé.',
@@ -205,6 +210,11 @@ const en: UI = {
     pernod: 'finance departments aligned on one domain',
     lbc: 'domains structured and one operating model',
     ima: 'white paper, available here',
+    also: 'And also',
+    bank: 'a European banking group',
+    quote: "Gaëlle has what few people have: she masters governance, product, data and business, and above all how they fit together. She never starts from a solution. She starts from the business and, with a remarkable rigor that is never purely technical, works her way down from strategic priorities to data foundations. That breadth of perspective makes her a demanding counterpart who challenges my approaches and opens me up to new ways of thinking. I always come away having grown. And she is a real pleasure to work with, she has so much energy.",
+    quoteBy: 'VP Data',
+    quoteLabel: 'Client testimonial',
   },
   contact: {
     sub: 'Clear domains. Useful data. Shared context.',
