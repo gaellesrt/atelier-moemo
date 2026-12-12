@@ -20,8 +20,13 @@ const fr = {
     servicesDesc:
       "Du plus léger au plus engagé : mentoring, newsletter, vidéos, formations d'équipe, ateliers de domaines et missions avec Gaëlle Seret.",
   },
-  nav: { approach: 'Approche', services: 'Services', about: 'À propos', home: 'Accueil', langLabel: 'Langue' },
+  nav: { approach: 'Approche', services: 'Services', about: 'À propos', home: 'Accueil', langLabel: 'Langue', skip: 'Aller au contenu', logoLabel: 'moemo — accueil' },
   cta: 'Réserver un mentoring',
+  notFound: {
+    title: 'Page introuvable',
+    text: "Cette adresse ne mène nulle part. Le contexte, lui, vous attend sur l'accueil.",
+    back: "Revenir à l'accueil",
+  },
   hero: {
     titleA: 'Maîtriser votre ',
     titleCtx: 'contexte',
@@ -105,13 +110,13 @@ const fr = {
       { name: 'En équipe', level: 'Engagement moyen' },
       { name: 'Dans votre contexte', level: 'Engagement fort' },
     ],
-    s01: ["Chercher l'inspiration", "Clean Data Architecture, la newsletter : analyses et retours de terrain sur l'architecture et l'organisation des données.", 'Lire sur Substack'],
-    s02: ['Se former en autonomie', 'Des vidéos sur le Domain-Driven Design appliqué aux organisations data, à suivre à votre rythme.', 'Voir la chaîne YouTube'],
-    s03: ['Former son équipe', 'Des formations pour les équipes data et produit.', '4 h à 1 semaine', ['Computational federated governance', 'Data product management', 'Domain-Driven Design']],
-    s04: ['Structurer ses domaines', 'Des ateliers pour clarifier vos domaines.', '4 h par domaine', ['Ubiquitous language', 'Event storming', 'Domain mapping']],
-    s05: ['Structurer son organisation', "Organiser l'entreprise autour de ses domaines.", '½ journée · focus dédié', ['Cohérence data et produit', 'Accompagnement des leaders']],
-    s06: ['Transformer ses pratiques', 'Un contributeur individuel intégré à vos équipes, pour transformer vos pratiques produit et data.', 'Staff'],
-    s07: ['Piloter la transition', 'Une manager de transition pour travailler la vision avec vous, former votre équipe et construire la suite.', 'Head of'],
+    s01: { title: "Chercher l'inspiration", text: "Clean Data Architecture, la newsletter : analyses et retours de terrain sur l'architecture et l'organisation des données.", cta: 'Lire sur Substack' },
+    s02: { title: 'Se former en autonomie', text: 'Des vidéos sur le Domain-Driven Design appliqué aux organisations data, à suivre à votre rythme.', cta: 'Voir la chaîne YouTube' },
+    s03: { title: 'Former son équipe', text: 'Des formations pour les équipes data et produit.', duration: '4 h à 1 semaine', tags: ['Computational federated governance', 'Data product management', 'Domain-Driven Design'] },
+    s04: { title: 'Structurer ses domaines', text: 'Des ateliers pour clarifier vos domaines.', duration: '4 h par domaine', tags: ['Ubiquitous language', 'Event storming', 'Domain mapping'] },
+    s05: { title: 'Structurer son organisation', text: "Organiser l'entreprise autour de ses domaines.", duration: '½ journée · focus dédié', tags: ['Cohérence data et produit', 'Accompagnement des leaders'] },
+    s06: { title: 'Transformer ses pratiques', text: 'Un contributeur individuel intégré à vos équipes, pour transformer vos pratiques produit et data.', example: 'Staff' },
+    s07: { title: 'Piloter la transition', text: 'Une manager de transition pour travailler la vision avec vous, former votre équipe et construire la suite.', example: 'Head of' },
   },
 };
 
@@ -126,8 +131,13 @@ const en: UI = {
     servicesDesc:
       'From light-touch to fully engaged: mentoring, newsletter, videos, team training, domain workshops and missions with Gaëlle Seret.',
   },
-  nav: { approach: 'Approach', services: 'Services', about: 'About', home: 'Home', langLabel: 'Language' },
+  nav: { approach: 'Approach', services: 'Services', about: 'About', home: 'Home', langLabel: 'Language', skip: 'Skip to content', logoLabel: 'moemo — home' },
   cta: 'Book a mentoring session',
+  notFound: {
+    title: 'Page not found',
+    text: 'This address leads nowhere. The context is waiting for you on the home page.',
+    back: 'Back to the home page',
+  },
   hero: {
     titleA: 'Master your ',
     titleCtx: 'context',
@@ -211,13 +221,13 @@ const en: UI = {
       { name: 'As a team', level: 'Medium commitment' },
       { name: 'In your context', level: 'Deep commitment' },
     ],
-    s01: ['Find inspiration', 'Clean Data Architecture, the newsletter: analysis and field notes on data architecture and organization.', 'Read on Substack'],
-    s02: ['Learn at your own pace', 'Videos on Domain-Driven Design for data organizations, at your own pace.', 'Watch on YouTube'],
-    s03: ['Train your team', 'Training for data and product teams.', '4 h to 1 week', ['Computational federated governance', 'Data product management', 'Domain-Driven Design']],
-    s04: ['Structure your domains', 'Workshops to clarify your domains.', '4 h per domain', ['Ubiquitous language', 'Event storming', 'Domain mapping']],
-    s05: ['Structure your organization', 'Organizing the company around its domains.', 'Half a day · dedicated focus', ['Data and product coherence', 'Leadership support']],
-    s06: ['Transform your practices', 'An individual contributor embedded in your teams, to transform your product and data practices.', 'Staff'],
-    s07: ['Lead the transition', 'An interim manager to shape the vision with you, train your team and build what comes next.', 'Head of'],
+    s01: { title: 'Find inspiration', text: 'Clean Data Architecture, the newsletter: analysis and field notes on data architecture and organization.', cta: 'Read on Substack' },
+    s02: { title: 'Learn at your own pace', text: 'Videos on Domain-Driven Design for data organizations, at your own pace.', cta: 'Watch on YouTube' },
+    s03: { title: 'Train your team', text: 'Training for data and product teams.', duration: '4 h to 1 week', tags: ['Computational federated governance', 'Data product management', 'Domain-Driven Design'] },
+    s04: { title: 'Structure your domains', text: 'Workshops to clarify your domains.', duration: '4 h per domain', tags: ['Ubiquitous language', 'Event storming', 'Domain mapping'] },
+    s05: { title: 'Structure your organization', text: 'Organizing the company around its domains.', duration: 'Half a day · dedicated focus', tags: ['Data and product coherence', 'Leadership support'] },
+    s06: { title: 'Transform your practices', text: 'An individual contributor embedded in your teams, to transform your product and data practices.', example: 'Staff' },
+    s07: { title: 'Lead the transition', text: 'An interim manager to shape the vision with you, train your team and build what comes next.', example: 'Head of' },
   },
 };
 

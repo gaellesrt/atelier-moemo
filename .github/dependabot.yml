@@ -1,0 +1,15 @@
+# Propose chaque mois une PR de mise à jour des dépendances (Astro, polices) et des actions GitHub.
+# Chaque PR passe par le contrôle check.yml avant que tu la merges.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      dependances:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
