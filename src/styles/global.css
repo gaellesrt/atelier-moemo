@@ -24,6 +24,8 @@
   /* Typo */
   --font-title: 'Nunito', system-ui, sans-serif;
   --font-text: 'Manrope', system-ui, sans-serif;
+  /* Exception validée : serif réservé aux témoignages (feuilles « papier »). Police système, rien à charger. */
+  --font-quote: Georgia, 'Times New Roman', serif;
 
   /* Formes */
   --radius-card: 28px;
@@ -218,13 +220,17 @@ a.kpi-src:hover { color: var(--violet); }
 .clients-also .dot { align-self: center; width: 6px; height: 6px; border-radius: 50%; background: var(--violet-on-dark); font-size: 0; }
 .testimonial-wrap { padding: 0 var(--gutter); text-align: center; }
 .testimonial-wrap .eyebrow { margin: 0; letter-spacing: .24em; color: var(--grey-light); }
-/* Citation centrée, façon page de journal : grand guillemet, colonne étroite, signature sous un filet. */
-.testimonial { margin: clamp(36px, 6vh, 64px) auto 0; max-width: 760px; }
-.testimonial-mark { display: block; height: .5em; font-family: var(--font-title); font-weight: 300; font-size: clamp(88px, 10vw, 140px); line-height: .9; color: var(--violet-on-dark); }
+/* Témoignages : feuilles de papier posées sur le fond sombre, mise en page de livre (serif, justifié, lettrine). */
+.testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(32px, 4vw, 56px); align-items: start; max-width: 1040px; margin: clamp(36px, 6vh, 64px) auto 0; text-align: left; }
+.testimonial { margin: 0; padding: clamp(32px, 4vw, 52px) clamp(28px, 3.6vw, 48px) clamp(28px, 3vw, 40px); background-color: var(--cream); border-radius: 3px; box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 24px 60px rgba(0, 0, 0, .45), 0 2px 6px rgba(0, 0, 0, .3); rotate: -1.2deg; }
+.testimonial:nth-child(2n) { rotate: 1deg; margin-top: clamp(0px, 6vw, 72px); }
 .testimonial blockquote { margin: 0; }
-.testimonial p { margin: 0; font-family: var(--font-title); font-weight: 300; font-size: clamp(20px, 2vw, 28px); line-height: 1.5; letter-spacing: -.01em; color: #fff; text-wrap: pretty; }
-.testimonial figcaption { margin-top: 32px; font-weight: 800; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--grey-light); }
-.testimonial figcaption::before { content: ''; display: block; width: 40px; height: 1px; margin: 0 auto 20px; background: var(--violet-on-dark); }
+.testimonial p { margin: 0; font-family: var(--font-quote); font-size: clamp(17px, 1.35vw, 19px); line-height: 1.7; color: var(--ink); text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
+.testimonial p::first-letter { float: left; font-size: 3.6em; line-height: .82; padding: .06em .1em 0 0; color: var(--violet); }
+.testimonial figcaption { margin-top: 24px; font-family: var(--font-quote); font-style: italic; font-size: 16px; color: var(--text); text-align: right; }
+.testimonial figcaption::before { content: '— '; }
+/* Colonne étroite : le justifié creuse des trous entre les mots, on aligne à gauche. */
+@media (max-width: 600px) { .testimonial p { text-align: left; } }
 .contact { position: relative; padding: clamp(80px, 10vw, 120px) var(--gutter) clamp(100px, 12vw, 150px); }
 .contact .container { max-width: 900px; text-align: center; }
 .next-move { font-family: var(--font-title); font-size: clamp(40px, 5.6vw, 80px); line-height: 1; letter-spacing: -.03em; color: #fff; text-wrap: balance; }

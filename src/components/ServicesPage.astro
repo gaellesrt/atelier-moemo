@@ -83,11 +83,14 @@ const stages = [
   <section class="testimonial-wrap" slot="dark" aria-labelledby="testimonial-title">
     <div class="container">
       <h2 class="eyebrow" id="testimonial-title" data-reveal>{t.trust.quoteEyebrow}</h2>
-      <figure class="testimonial" data-reveal>
-        <span class="testimonial-mark" aria-hidden="true">“</span>
-        <blockquote><p>{t.trust.quote}</p></blockquote>
-        <figcaption>{t.trust.quoteBy}</figcaption>
-      </figure>
+      <div class="testimonials">
+        {t.trust.quotes.map((q) => (
+          <figure class="testimonial" data-reveal>
+            <blockquote><p>{q.text}</p></blockquote>
+            <figcaption>{q.by}</figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   </section>
 </Base>
