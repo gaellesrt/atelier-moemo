@@ -220,6 +220,14 @@ a.kpi-src:hover { color: var(--violet); }
 .clients-also .dot { align-self: center; width: 6px; height: 6px; border-radius: 50%; background: var(--violet-on-dark); font-size: 0; }
 .testimonial-wrap { padding: 0 var(--gutter); text-align: center; }
 .testimonial-wrap .eyebrow { margin: 0; letter-spacing: .24em; color: var(--grey-light); }
+/* Citation de Gaëlle : sa voix, dans la typo de la marque, grande et centrée, sans feuille (≠ témoignages clients). */
+.self-wrap { margin-bottom: clamp(96px, 16vh, 180px); }
+.self-quote { margin: clamp(28px, 5vh, 48px) auto 0; max-width: 860px; }
+.self-quote-mark { display: block; height: .5em; font-family: var(--font-title); font-weight: 300; font-size: clamp(88px, 10vw, 140px); line-height: .9; color: var(--violet-on-dark); }
+.self-quote blockquote { margin: 0; }
+.self-quote p { margin: 0; font-family: var(--font-title); font-weight: 300; font-size: clamp(24px, 2.8vw, 38px); line-height: 1.35; letter-spacing: -.02em; color: #fff; text-wrap: balance; }
+.self-quote figcaption { margin-top: 28px; font-weight: 800; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--grey-light); }
+.self-quote figcaption::before { content: ''; display: block; width: 40px; height: 1px; margin: 0 auto 20px; background: var(--violet-on-dark); }
 /* Témoignages : feuilles de papier posées sur le fond sombre, mise en page de livre (serif, justifié, lettrine). */
 .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(32px, 4vw, 56px); align-items: start; max-width: 1040px; margin: clamp(36px, 6vh, 64px) auto 0; text-align: left; }
 .testimonial { margin: 0; padding: clamp(32px, 4vw, 52px) clamp(28px, 3.6vw, 48px) clamp(28px, 3vw, 40px); background-color: var(--cream); border-radius: 3px; box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 24px 60px rgba(0, 0, 0, .45), 0 2px 6px rgba(0, 0, 0, .3); rotate: -1.2deg; }

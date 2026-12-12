@@ -79,7 +79,18 @@ const stages = [
     </div>
   </section>
 
-  <!-- Partie sombre : témoignage client (le contact et le pied de page viennent du layout) -->
+  <!-- Partie sombre : la citation de Gaëlle, puis les témoignages clients (le contact et le pied de page viennent du layout) -->
+  <section class="testimonial-wrap self-wrap" slot="dark" aria-labelledby="self-title">
+    <div class="container">
+      <h2 class="eyebrow" id="self-title" data-reveal>{t.trust.self.eyebrow}</h2>
+      <figure class="self-quote" data-reveal>
+        <span class="self-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>{t.trust.self.text}</p></blockquote>
+        <figcaption>{t.trust.self.by}</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="testimonial-wrap" slot="dark" aria-labelledby="testimonial-title">
     <div class="container">
       <h2 class="eyebrow" id="testimonial-title" data-reveal>{t.trust.quoteEyebrow}</h2>
