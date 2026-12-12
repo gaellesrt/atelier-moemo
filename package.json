@@ -10,14 +10,14 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.6",
-    "@fontsource/manrope": "^5.3.0",
-    "@fontsource/nunito": "^5.3.0",
-    "astro": "^5.18.2"
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/manrope": "^5.3.2",
+    "@fontsource/nunito": "^5.3.1",
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   },
   "overrides": {
     "@astrojs/language-server": "~2.16.16"
