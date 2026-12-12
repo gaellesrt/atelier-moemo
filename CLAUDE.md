@@ -17,7 +17,7 @@ npm ci            # installer (respecte package-lock.json)
 npm run dev       # http://localhost:4321
 npm run build     # génère dist/ ; doit passer sans erreur avant toute PR
 npm run preview   # sert dist/
-npx astro check   # contrôle de types (installer @astrojs/check au besoin, sans l'ajouter au repo)
+npm run check     # contrôle de types (@astrojs/check en devDependency, même commande qu'en CI)
 ```
 
 Pas de suite de tests. Vérifier visuellement : desktop 1280 px, mobile 390 px, `prefers-reduced-motion`, et JavaScript désactivé.
@@ -32,11 +32,14 @@ Pas de suite de tests. Vérifier visuellement : desktop 1280 px, mobile 390 px, 
 | `src/components/ServicesPage.astro` | Page Services : carte mentoring + parcours en 3 étapes / 7 cartes. |
 | `src/components/Kpi.astro` | Indicateur chiffre / libellé / source. |
 | `src/components/StepArt.astro` | Pictos SVG de l'Approche, repris tels quels de la maquette. |
+| `src/components/MentorCard.astro` | Carte mentoring partagée (accueil : `panel`, Services : `big`). |
+| `src/pages/404.astro` | Page 404 bilingue, non indexée. |
 | `src/styles/global.css` | Tokens (en tête) puis styles par bloc. |
 | `src/scripts/motion.ts` | Tous les effets au scroll. |
 | `public/assets/` | Logos SVG, favicon, icônes, photo, image OG. |
 | `.github/workflows/deploy.yml` | Build + publication GitHub Pages à chaque push sur `main`. |
 | `.github/workflows/check.yml` | Contrôle de types + build sur chaque PR (doit être vert avant de merger). |
+| `.github/dependabot.yml` | Mises à jour mensuelles : 1 PR npm (sans versions majeures) + 1 PR actions GitHub. |
 
 ## Règles de design (handoff « Moemo brief design 5 », à respecter)
 
@@ -62,7 +65,14 @@ Pas de suite de tests. Vérifier visuellement : desktop 1280 px, mobile 390 px, 
 - GitHub Settings → Pages : **Source = GitHub Actions**, **Custom domain = `moemo.io`**, **Enforce HTTPS** coché. Ne pas repasser en « Deploy from branch ».
 - **Pas de fichier `CNAME` dans le repo :** en publication par Actions, GitHub l'ignore. Le domaine vit uniquement dans les réglages.
 
+## Branches et PR
+
+- **Une seule branche de travail : `travaux`, avec une seule PR ouverte vers `main`.** Ne pas créer une branche par modification.
+- Chaque modification = un commit sur `travaux` (un commit = un sujet, message clair). La description de la PR liste les changements visibles à l'écran et se met à jour à chaque ajout.
+- Merger la PR = publier. Après le merge, recréer `travaux` depuis `main` (`git checkout -B travaux origin/main`) et rouvrir une PR au prochain changement.
+- Seules exceptions : les PR de Dependabot, et une migration risquée (ex. version majeure d'Astro) qui mérite d'être testée à part.
+- Dans GitHub, l'option « Automatically delete head branches » supprime la branche à chaque merge.
+
 ## Conventions
 
 - Textes des commits, PR et commentaires de code en français.
-- Une PR = un sujet. Décrire dans la PR ce qui change à l'écran.

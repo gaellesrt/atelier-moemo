@@ -1,4 +1,4 @@
-# Propose chaque mois une PR de mise à jour des dépendances (Astro, polices) et des actions GitHub.
+# Propose chaque mois au plus 2 PR : une pour les dépendances npm (Astro, polices), une pour les actions GitHub.
 # Chaque PR passe par le contrôle check.yml avant que tu la merges.
 version: 2
 updates:
@@ -17,3 +17,6 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
