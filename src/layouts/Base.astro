@@ -21,14 +21,29 @@ interface Props {
   page: '' | 'services';
   title: string;
   description: string;
+  /** Page 404 : non indexée, sans URL canonique ni versions alternatives. */
+  notFound?: boolean;
 }
-const { lang, page, title, description } = Astro.props;
+const { lang, page, title, description, notFound = false } = Astro.props;
 const t = ui[lang];
 const site = 'https://moemo.io';
 const url = site + href(lang, page);
 const home = href(lang);
 // Sur l'accueil, les ancres restent sur la page ; ailleurs, elles pointent vers l'accueil.
 const anchor = (id: string) => (page === '' ? `#${id}` : `${home}#${id}`);
+// Fiche organisation lue par Google (données structurées schema.org).
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'moemo',
+  legalName: 'Atelier Moemo',
+  url: site,
+  logo: site + '/assets/logo-moemo.svg',
+  email: 'hello@moemo.io',
+  slogan: 'Context in motion',
+  founder: { '@type': 'Person', name: 'Gaëlle Seret' },
+  sameAs: [LINKS.substack, LINKS.youtube],
+};
 const halos = [
   { g: '-5,10,44,52,0,62', c: '143 72 255', a: 0.55, s: 62 },
   { g: '105,15,58,44,1.7,56', c: '255 69 237', a: 0.5, s: 56 },
@@ -44,10 +59,12 @@ const halos = [
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={url} />
-  <link rel="alternate" hreflang="fr" href={site + href('fr', page)} />
-  <link rel="alternate" hreflang="en" href={site + href('en', page)} />
-  <link rel="alternate" hreflang="x-default" href={site + href('fr', page)} />
+  {notFound ? <meta name="robots" content="noindex" /> : <>
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang="fr" href={site + href('fr', page)} />
+    <link rel="alternate" hreflang="en" href={site + href('en', page)} />
+    <link rel="alternate" hreflang="x-default" href={site + href('fr', page)} />
+  </>}
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
@@ -64,6 +81,7 @@ const halos = [
   <link rel="sitemap" href="/sitemap-index.xml" />
   <link rel="preload" href={nunitoHero} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={manropeBody} as="font" type="font/woff2" crossorigin />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(org)} />
   <script is:inline>
     document.documentElement.classList.add('js');
     // Mémorise le choix de langue fait via le sélecteur ; redirige si la préférence diffère de la page.
@@ -82,6 +100,7 @@ const halos = [
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#contenu">{t.nav.skip}</a>
   <div class="grain" aria-hidden="true"></div>
   <div class="canvas" data-canvas aria-hidden="true">
     {halos.map((h) => (
@@ -91,7 +110,7 @@ const halos = [
 
   <div class="page">
     <header class="header">
-      <a class="logo" href={home} aria-label="moemo — accueil">
+      <a class="logo" href={home} aria-label={t.nav.logoLabel}>
         <img src="/assets/logo-moemo.svg" alt="moemo." width="2757" height="419" />
       </a>
       <nav aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>

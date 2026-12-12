@@ -1,0 +1,21 @@
+---
+// Page affichée par GitHub Pages pour toute adresse inconnue. Bilingue, non indexée.
+import Base from '../layouts/Base.astro';
+import { ui, href } from '../i18n/ui';
+const fr = ui.fr.notFound;
+const en = ui.en.notFound;
+---
+<Base lang="fr" page="" title={fr.title} description={fr.text} notFound>
+  <section class="services-page not-found">
+    <div class="container">
+      <div class="eyebrow">404</div>
+      <h1 class="page-title">{fr.title}</h1>
+      <p class="body">{fr.text}</p>
+      <p class="body" lang="en">{en.text}</p>
+      <div class="not-found-links">
+        <a class="btn btn-card" href={href('fr')}>{fr.back}</a>
+        <a class="link" href={href('en')} lang="en">{en.back}<span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</Base>

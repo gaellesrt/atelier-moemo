@@ -20,6 +20,6 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Contrôle de types (astro check)
-        run: npx --yes -p @astrojs/check -p typescript astro check
+        run: npm run check
       - name: Build
         run: npm run build

@@ -47,6 +47,8 @@ img { max-width: 100%; }
 a { color: var(--violet); }
 a:hover { color: var(--violet-bright); }
 ::selection { background: var(--violet-bright); color: #fff; }
+.skip-link { position: fixed; top: 12px; left: 12px; z-index: 300; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; transform: translateY(-200%); transition: transform .2s ease; }
+.skip-link:focus { transform: none; color: #fff; }
 :focus-visible { outline: 2px solid var(--violet-bright); outline-offset: 3px; border-radius: 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .ctx { font-style: italic; color: var(--violet); }
@@ -223,6 +225,9 @@ a.kpi-src:hover { color: var(--violet); }
 
 /* ---------- Page Services ---------- */
 .services-page { position: relative; padding: clamp(56px, 9vw, 110px) var(--gutter) clamp(80px, 11vw, 140px); }
+.not-found { min-height: 70vh; }
+.not-found .body { max-width: 560px; margin-top: 20px; }
+.not-found-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 40px; }
 .back { display: inline-flex; gap: 8px; font-weight: 600; font-size: 14px; color: var(--text); text-decoration: none; margin-bottom: 28px; }
 .back:hover { color: var(--violet); }
 .page-title { font-family: var(--font-title); font-weight: 300; font-size: clamp(32px, 4vw, 54px); line-height: 1.08; letter-spacing: -.025em; margin: 20px 0 0; }

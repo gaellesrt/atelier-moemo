@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import MentorCard from './MentorCard.astro';
 import { ui, href, LINKS, type Lang } from '../i18n/ui';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -18,17 +19,7 @@ const stages = [
       <div class="eyebrow" data-reveal>Services</div>
       <h1 class="page-title" data-reveal>{t.services.title} <em>{t.services.titleB}</em></h1>
 
-      <div class="mentor-big" data-reveal>
-        <div>
-          <div class="tag">{t.services.mentorTag}</div>
-          <h2 class="h3">{t.services.mentorTitle}</h2>
-          <p class="mentor-text">{t.services.mentorText}</p>
-        </div>
-        <div class="mentor-actions">
-          <a class="btn btn-card" href={LINKS.booking} target="_blank" rel="noopener">{t.cta}</a>
-          <span class="small">{t.services.byEmail}<a class="link" href={LINKS.email}>hello@moemo.io<span class="arr" aria-hidden="true">↗</span></a></span>
-        </div>
-      </div>
+      <MentorCard lang={lang} variant="big" />
 
       <div class="path-head" data-reveal>
         <h2 class="h2">{p.title}<span class="sub">{p.titleB}</span></h2>

@@ -20,8 +20,13 @@ const fr = {
     servicesDesc:
       "Du plus léger au plus engagé : mentoring, newsletter, vidéos, formations d'équipe, ateliers de domaines et missions avec Gaëlle Seret.",
   },
-  nav: { approach: 'Approche', services: 'Services', about: 'À propos', home: 'Accueil', langLabel: 'Langue' },
+  nav: { approach: 'Approche', services: 'Services', about: 'À propos', home: 'Accueil', langLabel: 'Langue', skip: 'Aller au contenu', logoLabel: 'moemo — accueil' },
   cta: 'Réserver un mentoring',
+  notFound: {
+    title: 'Page introuvable',
+    text: "Cette adresse ne mène nulle part. Le contexte, lui, vous attend sur l'accueil.",
+    back: "Revenir à l'accueil",
+  },
   hero: {
     titleA: 'Maîtriser votre ',
     titleCtx: 'contexte',
@@ -126,8 +131,13 @@ const en: UI = {
     servicesDesc:
       'From light-touch to fully engaged: mentoring, newsletter, videos, team training, domain workshops and missions with Gaëlle Seret.',
   },
-  nav: { approach: 'Approach', services: 'Services', about: 'About', home: 'Home', langLabel: 'Language' },
+  nav: { approach: 'Approach', services: 'Services', about: 'About', home: 'Home', langLabel: 'Language', skip: 'Skip to content', logoLabel: 'moemo — home' },
   cta: 'Book a mentoring session',
+  notFound: {
+    title: 'Page not found',
+    text: 'This address leads nowhere. The context is waiting for you on the home page.',
+    back: 'Back to the home page',
+  },
   hero: {
     titleA: 'Master your ',
     titleCtx: 'context',
