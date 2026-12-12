@@ -87,4 +87,14 @@ const stages = [
       </div>
     </div>
   </section>
+
+  <!-- Partie sombre : témoignage client (le contact et le pied de page viennent du layout) -->
+  <section class="testimonial-wrap" slot="dark" aria-label={t.trust.quoteLabel}>
+    <div class="container">
+      <figure class="testimonial" data-reveal>
+        <blockquote><p>{t.trust.quote}</p></blockquote>
+        <figcaption>{t.trust.quoteBy}</figcaption>
+      </figure>
+    </div>
+  </section>
 </Base>

@@ -206,6 +206,18 @@ a.kpi-src:hover { color: var(--violet); }
 .client .kpi { margin-top: 0; }
 .client .kpi-num { color: var(--violet-on-dark); }
 .client .kpi-label { color: #fff; font-weight: 600; max-width: 260px; }
+.clients-also { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin: clamp(28px, 5vh, 48px) 0 0; font-family: var(--font-title); font-weight: 300; font-size: clamp(22px, 2.6vw, 36px); letter-spacing: -.02em; color: #fff; }
+.clients-also-label { font-family: var(--font-text); font-weight: 800; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--grey-light); }
+.clients-also .dot { align-self: center; width: 6px; height: 6px; border-radius: 50%; background: var(--violet-on-dark); font-size: 0; }
+.testimonial-wrap { padding: 0 var(--gutter); }
+.testimonial { margin: 0; max-width: 820px; padding-left: clamp(20px, 3vw, 36px); border-left: 2px solid var(--violet-on-dark); }
+.testimonial blockquote { margin: 0; }
+.testimonial p { margin: 0; font-family: var(--font-title); font-weight: 300; font-size: clamp(19px, 1.9vw, 26px); line-height: 1.45; letter-spacing: -.01em; color: #fff; text-wrap: pretty; }
+.testimonial p { quotes: '« ' ' »'; }
+:lang(en) .testimonial p { quotes: '“' '”'; }
+.testimonial p::before { content: open-quote; color: var(--violet-on-dark); }
+.testimonial p::after { content: close-quote; color: var(--violet-on-dark); }
+.testimonial figcaption { margin-top: 20px; font-weight: 800; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--grey-light); }
 .contact { position: relative; padding: clamp(80px, 10vw, 120px) var(--gutter) clamp(100px, 12vw, 150px); }
 .contact .container { max-width: 900px; text-align: center; }
 .next-move { font-family: var(--font-title); font-size: clamp(40px, 5.6vw, 80px); line-height: 1; letter-spacing: -.03em; color: #fff; text-wrap: balance; }
