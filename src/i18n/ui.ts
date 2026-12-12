@@ -96,8 +96,21 @@ const fr = {
     ima: 'livre blanc, accessible ici',
     also: 'Et aussi',
     bank: 'un groupe bancaire européen',
-    quote: "Gaëlle a ce que peu de gens ont : elle maîtrise la gouvernance, le produit, la data et le business, et surtout la façon dont ils s'articulent. Elle ne part jamais d'une solution. Elle part du business et, avec une rigueur remarquable qui n'est jamais purement technique, elle descend des priorités stratégiques jusqu'aux fondations data. Cette hauteur de vue fait d'elle une interlocutrice exigeante, qui challenge mes approches et m'ouvre à de nouvelles façons de penser. J'en ressors toujours grandi. Et c'est un vrai plaisir de travailler avec elle tant elle a d'énergie",
-    quoteBy: 'VP Data',
+    quotes: [
+      {
+        text: "Gaëlle a ce que peu de gens ont : elle maîtrise la gouvernance, le produit, la data et le business, et surtout la façon dont ils s'articulent. Elle ne part jamais d'une solution. Elle part du business et, avec une rigueur remarquable qui n'est jamais purement technique, elle descend des priorités stratégiques jusqu'aux fondations data. Cette hauteur de vue fait d'elle une interlocutrice exigeante, qui challenge mes approches et m'ouvre à de nouvelles façons de penser. J'en ressors toujours grandi. Et c'est un vrai plaisir de travailler avec elle tant elle a d'énergie",
+        by: 'VP Data',
+      },
+      {
+        text: "Gaëlle a été un élément déterminant lors du lancement de notre solution. Créative, force de proposition et rigoureuse, Gaëlle trouvait toujours une solution aux problèmes que nous pouvions rencontrer. Son esprit d'analyse était un gain de temps pour toute l'équipe.",
+        by: 'Co-founder & CFO',
+      },
+    ],
+    self: {
+      eyebrow: 'Elle en parle',
+      text: "Faire ce qu'on aime, et le partager chaque jour, donne une énergie précieuse et communicative.",
+      by: 'Gaëlle Seret',
+    },
     quoteEyebrow: 'Ils en parlent',
   },
   contact: {
@@ -212,8 +225,21 @@ const en: UI = {
     ima: 'white paper, available here',
     also: 'And also',
     bank: 'a European banking group',
-    quote: "Gaëlle has what few people have: she masters governance, product, data and business, and above all how they fit together. She never starts from a solution. She starts from the business and, with a remarkable rigor that is never purely technical, works her way down from strategic priorities to data foundations. That breadth of perspective makes her a demanding counterpart who challenges my approaches and opens me up to new ways of thinking. I always come away having grown. And she is a real pleasure to work with, she has so much energy.",
-    quoteBy: 'VP Data',
+    quotes: [
+      {
+        text: "Gaëlle has what few people have: she masters governance, product, data and business, and above all how they fit together. She never starts from a solution. She starts from the business and, with a remarkable rigor that is never purely technical, works her way down from strategic priorities to data foundations. That breadth of perspective makes her a demanding counterpart who challenges my approaches and opens me up to new ways of thinking. I always come away having grown. And she is a real pleasure to work with, she has so much energy.",
+        by: 'VP Data',
+      },
+      {
+        text: "Gaëlle played a decisive role in the launch of our solution. Creative, full of ideas and rigorous, she always found a way through the problems we ran into. Her analytical mind saved the whole team time.",
+        by: 'Co-founder & CFO',
+      },
+    ],
+    self: {
+      eyebrow: 'In her words',
+      text: 'Doing what you love, and sharing it every day, brings a precious and infectious energy.',
+      by: 'Gaëlle Seret',
+    },
     quoteEyebrow: 'In their words',
   },
   contact: {
