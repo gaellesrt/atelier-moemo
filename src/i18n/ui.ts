@@ -108,7 +108,7 @@ const fr = {
     ],
     self: {
       eyebrow: 'Elle en parle',
-      text: "Il y a un pouvoir qui naît de faire ce qu'on aime et de le partager dans son quotidien. Chaque échange est une occasion pour moi de grandir dans ma pratique.",
+      text: "Faire ce qu'on aime, et le partager chaque jour, donne une énergie précieuse et communicative.",
       by: 'Gaëlle Seret',
     },
     quoteEyebrow: 'Ils en parlent',
@@ -237,7 +237,7 @@ const en: UI = {
     ],
     self: {
       eyebrow: 'In her words',
-      text: 'There is a power that comes from doing what you love and sharing it in your everyday life. Every exchange is a chance for me to grow in my practice.',
+      text: 'Doing what you love, and sharing it every day, brings a precious and infectious energy.',
       by: 'Gaëlle Seret',
     },
     quoteEyebrow: 'In their words',
