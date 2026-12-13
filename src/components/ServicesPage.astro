@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import MentorCard from './MentorCard.astro';
-import { ui, href, LINKS, type Lang } from '../i18n/ui';
+import { ui, type Lang } from '../i18n';
+import { href } from '../i18n/routes';
+import { LINKS } from '../config/links';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];

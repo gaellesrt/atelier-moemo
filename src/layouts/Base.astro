@@ -14,11 +14,13 @@ import '@fontsource/manrope/latin-800.css';
 import nunitoHero from '@fontsource/nunito/files/nunito-latin-300-normal.woff2?url';
 import manropeBody from '@fontsource/manrope/files/manrope-latin-400-normal.woff2?url';
 import '../styles/global.css';
-import { ui, href, LINKS, type Lang } from '../i18n/ui';
+import { ui, type Lang } from '../i18n';
+import { href, type Page } from '../i18n/routes';
+import { LINKS } from '../config/links';
 
 interface Props {
   lang: Lang;
-  page: '' | 'services';
+  page: Page;
   title: string;
   description: string;
   /** Page 404 : non indexée, sans URL canonique ni versions alternatives. */

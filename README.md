@@ -15,7 +15,9 @@ npm run preview  # sert dist/
 
 | Chemin | Rôle |
 |---|---|
-| `src/i18n/ui.ts` | **Tous les textes FR/EN** et les liens (agenda, e-mail, Substack…). C'est ici qu'on modifie un texte. |
+| `src/i18n/fr.ts` + `en.ts` | **Tous les textes FR/EN.** C'est ici qu'on modifie un texte. |
+| `src/i18n/routes.ts` | Chemins des pages par langue. |
+| `src/config/links.ts` | Liens externes (agenda, e-mail, Substack…). |
 | `src/styles/global.css` | Tokens (couleurs, typo, rayons) et styles. |
 | `src/layouts/Base.astro` | `<head>` (SEO, hreflang, OG), fond animé, en-tête, contact, pied de page. |
 | `src/components/Home.astro` | Page d'accueil. |
