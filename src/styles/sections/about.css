@@ -1,0 +1,53 @@
+/* À propos. */
+.about-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(40px, 6vw, 96px);
+  margin-top: 28px;
+}
+.photo {
+  position: relative;
+  flex: 1 1 320px;
+  max-width: 440px;
+  aspect-ratio: 0.86;
+}
+.photo .blob {
+  position: absolute;
+  left: -14%;
+  top: -10%;
+  width: 80%;
+  height: 70%;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+  filter: blur(50px);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--violet-bright) 30%, transparent) 0%,
+    color-mix(in srgb, var(--violet-bright) 15%, transparent) 45%,
+    color-mix(in srgb, var(--violet-bright) 0%, transparent) 70%
+  );
+}
+.photo img {
+  position: absolute;
+  inset: 6% 6% 4% 6%;
+  width: 88%;
+  height: 90%;
+  object-fit: cover;
+  border-radius: 58% 42% 52% 48% / 46% 54% 46% 54%;
+  display: block;
+  background: var(--lilac-wash);
+  filter: sepia(0.22) saturate(0.92) brightness(1.06) contrast(0.96);
+}
+.about-text {
+  flex: 1 1 320px;
+  min-width: 0;
+  max-width: 440px;
+}
+.signature {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+  margin-top: 26px;
+}

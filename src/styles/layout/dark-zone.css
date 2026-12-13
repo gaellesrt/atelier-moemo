@@ -1,0 +1,16 @@
+/* Partie sombre commune (slot « dark » + contact + pied de page). */
+.dark-start {
+  color: var(--white);
+  padding-top: 30vh;
+  background: linear-gradient(to bottom, transparent, var(--dark) 30vh);
+}
+.dark-start.short {
+  padding-top: 20vh;
+  background: linear-gradient(to bottom, transparent, var(--dark) 20vh);
+}
+/* Quand scripts/motion/backdrop.ts a peint le fond (canvas fixe qui passe au noir au scroll), la section redevient transparente
+   pour laisser voir les halos. Sans JS, ou si le script échoue, le dégradé ci-dessus garde le texte blanc lisible. */
+.motion-ready .dark-start,
+.motion-ready .footer {
+  background: transparent;
+}

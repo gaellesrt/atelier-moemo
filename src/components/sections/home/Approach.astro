@@ -1,0 +1,37 @@
+---
+// Approche : étapes dessinées au scroll (bloc épinglé sur grand écran, voir scripts/motion/hand.ts).
+import Kpi from '../../Kpi.astro';
+import StepArt from '../../StepArt.astro';
+import { KPIS } from '../../../data/kpis';
+import { APPROACH_STEPS } from '../../../data/approach';
+import { ui, type Lang } from '../../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<section class="section pin-wrap" id="approche">
+  <div class="container" data-pin>
+    <div class="eyebrow" data-reveal>{t.approach.eyebrow}</div>
+    <div class="split">
+      <div class="split-text">
+        <h2 class="h2" data-reveal>{t.approach.title}<span class="sub" data-hand-anchor>{t.approach.titleB}</span></h2>
+        <p class="body" data-reveal>{t.approach.p1}</p>
+        <p class="body" data-reveal>{t.approach.p2}</p>
+        <Kpi {...KPIS.governedFlows} label={t.approach.kpiLabel} />
+      </div>
+      <div class="approach-panel dots" data-reveal data-handbox>
+        {APPROACH_STEPS.map((step) => (
+          <div class="step" data-step>
+            <div class="step-pic" data-step-pic aria-hidden="true"><StepArt step={step} /></div>
+            <div class="step-label" data-step-label><strong>{t.approach.steps[step].verb}</strong> {t.approach.steps[step].rest}</div>
+          </div>
+        ))}
+        <div class="pen" data-pen aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+  <div data-pin-space aria-hidden="true"></div>
+</section>

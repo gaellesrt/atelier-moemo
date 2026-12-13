@@ -1,0 +1,55 @@
+/* Indicateur chiffre / libellé / source (Kpi). */
+/* Indicateur chiffre / libellé / source */
+.kpi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 20px;
+  margin-top: 48px;
+}
+.kpi-num {
+  flex: 0 0 auto;
+  font-family: var(--font-title);
+  font-weight: 300;
+  font-size: clamp(48px, 5vw, 72px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--violet);
+  white-space: nowrap;
+}
+.kpi-body {
+  flex: 1 1 180px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.kpi-label {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+  text-wrap: pretty;
+}
+.kpi-src {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--grey);
+}
+.kpi-src-tag {
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+a.kpi-src {
+  text-decoration: none;
+  border-bottom: 1px solid var(--violet-bright);
+  line-height: 1.4;
+  padding-bottom: 1px;
+}
+a.kpi-src:hover {
+  color: var(--violet);
+}

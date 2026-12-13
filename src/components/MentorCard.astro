@@ -1,6 +1,8 @@
 ---
 // Carte « mentoring » : même contenu sur l'accueil (variante panel) et en tête de la page Services (variante big).
-import { ui, LINKS, type Lang } from '../i18n/ui';
+import { ui, type Lang } from '../i18n';
+import { LINKS } from '../config/links';
+import { BRAND } from '../config/brand';
 
 interface Props {
   lang: Lang;
@@ -19,6 +21,6 @@ const Heading = variant === 'big' ? 'h2' : 'h3';
   </div>
   <div class="mentor-actions">
     <a class="btn btn-card" href={LINKS.booking} target="_blank" rel="noopener">{t.cta}</a>
-    <span class="small">{t.services.byEmail}<a class="link" href={LINKS.email}>hello@moemo.io<span class="arr" aria-hidden="true">↗</span></a></span>
+    <span class="small">{t.services.byEmail}<a class="link" href={LINKS.email}>{BRAND.email}<span class="arr" aria-hidden="true">↗</span></a></span>
   </div>
 </div>

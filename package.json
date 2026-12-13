@@ -3,11 +3,14 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
@@ -17,9 +20,13 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "prettier": "^3.10.2",
     "typescript": "^5.9.3"
   },
   "overrides": {
     "@astrojs/language-server": "~2.16.16"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

@@ -1,0 +1,77 @@
+/* Confiance : références clients. */
+.trust {
+  min-height: 110vh;
+  display: flex;
+  align-items: flex-start;
+  padding: clamp(24px, 4vh, 48px) var(--gutter) clamp(80px, 10vw, 120px);
+}
+.trust .eyebrow {
+  margin: 0;
+  letter-spacing: 0.24em;
+  color: var(--grey-light);
+}
+.clients {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(20px, 4vh, 40px);
+  margin-top: clamp(36px, 6vh, 64px);
+}
+.client {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px clamp(24px, 4vw, 56px);
+}
+.client-name {
+  font-family: var(--font-title);
+  font-weight: 300;
+  font-size: clamp(34px, 5vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--white);
+}
+.client .kpi {
+  margin-top: 0;
+}
+.client .kpi-num {
+  color: var(--violet-on-dark);
+}
+.client .kpi-label {
+  color: var(--white);
+  font-weight: 600;
+  max-width: 260px;
+}
+.clients-also {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin: clamp(28px, 5vh, 48px) 0 0;
+  font-family: var(--font-title);
+  font-weight: 300;
+  font-size: clamp(22px, 2.6vw, 36px);
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+.clients-also-label {
+  font-family: var(--font-text);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--grey-light);
+}
+.clients-also .also-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.clients-also .dot {
+  align-self: center;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--violet-on-dark);
+  font-size: 0;
+}

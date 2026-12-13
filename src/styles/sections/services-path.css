@@ -1,0 +1,186 @@
+/* Parcours Services : jauge, étapes, cartes. */
+.path-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: clamp(72px, 10vh, 112px) 0 clamp(36px, 5vh, 56px);
+}
+.gauge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--grey);
+}
+.gauge .bar {
+  width: clamp(80px, 14vw, 180px);
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--lilac), var(--violet));
+}
+.stage {
+  position: relative;
+  padding: 0 0 clamp(56px, 8vh, 88px) clamp(28px, 4vw, 56px);
+  border-left: 2px solid var(--c);
+}
+.stage:last-child {
+  border-left-color: transparent;
+  padding-bottom: 0;
+}
+.stage-dot {
+  position: absolute;
+  top: 6px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 6px var(--cream);
+}
+.stage-head {
+  display: flex;
+  align-items: center;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  margin: 0 0 24px;
+}
+.stage-name {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 300;
+  font-size: clamp(24px, 2.4vw, 32px);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.level {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.level .bars {
+  display: inline-flex;
+  gap: 4px;
+}
+.level .bars span {
+  width: 18px;
+  height: 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.level .bars span.on {
+  background: var(--c);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--white) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-card);
+  padding: clamp(24px, 4vw, 32px);
+  box-shadow: var(--shadow-card);
+}
+a.card:hover {
+  color: var(--ink);
+}
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.card-num {
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--grey);
+}
+.card-h {
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 22px;
+  margin: 14px 0 0;
+}
+.card p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  margin: 12px 0 0;
+  text-wrap: pretty;
+}
+.card .grow {
+  flex: 1;
+}
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 24px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--violet);
+}
+.duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+.tags span {
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--violet);
+  background: var(--lilac-wash);
+  padding: 8px 13px;
+  border-radius: 999px;
+  cursor: default;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.3s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+.tags span:hover {
+  background: var(--violet-bright);
+  color: var(--white);
+  transform: translateY(-2px) rotate(-1.5deg);
+}
+.example {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.example span:first-child {
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+.example span:last-child {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--violet);
+}

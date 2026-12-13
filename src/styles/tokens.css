@@ -1,0 +1,50 @@
+/* Tokens : couleurs, typo, formes, mise en page, motion. Seul endroit où une valeur brute de couleur est permise. */
+:root {
+  /* Couleurs */
+  --cream: #fffcf8;
+  --ink: #141418;
+  --text: #3a3a42;
+  --grey: #6e6e78;
+  --grey-light: #b6b6bf;
+  --violet: #6b28e0;
+  --violet-bright: #8f48ff;
+  --violet-on-dark: #b58cff;
+  --lilac: #cdb4ff;
+  --lilac-mid: #9b6bff;
+  --lilac-wash: #f1e9ff;
+  --dark: #0e0e12;
+  --btn-hover: #2a2a32;
+  --magenta: #ff45ed;
+  --cyan: #71f5ff;
+  --yellow: #ffec48;
+  --white: #fff;
+  --btn-light-hover: #ede7f7;
+  --link-on-dark-hover: #d9c2ff;
+
+  /* Typo */
+  --font-title: 'Nunito', system-ui, sans-serif;
+  --font-text: 'Manrope', system-ui, sans-serif;
+  /* Exception validée : serif réservé aux témoignages (feuilles « papier »). Police système, rien à charger. */
+  --font-quote: Georgia, 'Times New Roman', serif;
+
+  /* Formes */
+  --radius-card: 28px;
+  --radius-panel: 32px;
+  --shadow-card: 0 10px 36px rgba(60, 30, 90, 0.08);
+  --shadow-panel: 0 18px 60px rgba(60, 30, 90, 0.1);
+  --shadow-paper: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 24px 60px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+
+  /* Mise en page */
+  --gutter: 6vw;
+  --container: 1120px;
+  --section-pad: clamp(64px, 9vh, 112px) var(--gutter);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Points de rupture (les @media ne peuvent pas lire de variable) :
+   - 820 px : principal (navigation complète, colonnes, épinglage de l'Approche) = BP_WIDE dans src/config/breakpoints.ts ;
+   - 600 px : témoignages en colonne étroite ;
+   - 480 px : en-tête compact. */

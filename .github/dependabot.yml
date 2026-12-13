@@ -8,15 +8,15 @@ updates:
       interval: monthly
     groups:
       dependances:
-        patterns: ["*"]
+        patterns: ['*']
     # Les changements de version majeure (Astro 5 → 7…) cassent souvent le site : ils se font à la main, dans une PR dédiée.
     ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
     groups:
       actions:
-        patterns: ["*"]
+        patterns: ['*']

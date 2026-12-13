@@ -1,0 +1,30 @@
+---
+// Page Services : carte mentoring, parcours en 3 étapes, puis citation et témoignages sur fond sombre.
+import Base from '../layouts/Base.astro';
+import MentorCard from '../components/MentorCard.astro';
+import ServicesPath from '../components/sections/services/ServicesPath.astro';
+import SelfQuote from '../components/sections/services/SelfQuote.astro';
+import Testimonials from '../components/sections/services/Testimonials.astro';
+import { ui, type Lang } from '../i18n';
+import { href } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<Base lang={lang} page="services" title={t.meta.servicesTitle} description={t.meta.servicesDesc}>
+  <section class="page-section" id="services">
+    <div class="container">
+      <a class="back" href={href(lang)}><span aria-hidden="true">←</span>{t.nav.home}</a>
+      <div class="eyebrow" data-reveal>{t.services.eyebrow}</div>
+      <h1 class="page-title" data-reveal>{t.services.title} <em>{t.services.titleB}</em></h1>
+      <MentorCard lang={lang} variant="big" />
+      <ServicesPath lang={lang} />
+    </div>
+  </section>
+
+  <SelfQuote lang={lang} slot="dark" />
+  <Testimonials lang={lang} slot="dark" />
+</Base>

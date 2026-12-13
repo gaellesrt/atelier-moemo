@@ -1,0 +1,91 @@
+/* En-tête collant, navigation, sélecteur de langue (layout/Header, layout/LangSwitch). */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px var(--gutter);
+  background: color-mix(in srgb, var(--cream) 85%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.header .logo {
+  display: block;
+  flex-shrink: 0;
+  line-height: 0;
+}
+.header .logo img {
+  height: clamp(22px, 5vw, 29px);
+  width: auto;
+  display: block;
+}
+.header nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 28px);
+  font-size: 14px;
+}
+.nav-link {
+  text-decoration: none;
+  color: var(--text);
+}
+.nav-link:hover {
+  color: var(--violet);
+}
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.lang a,
+.lang span[aria-current] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.lang a {
+  color: var(--grey);
+  font-weight: 500;
+}
+.lang a:hover {
+  color: var(--ink);
+}
+.lang [aria-current] {
+  color: var(--ink);
+  font-weight: 800;
+}
+.lang .sep {
+  color: var(--grey-light);
+}
+@media (max-width: 819.98px) {
+  .nav-wide {
+    display: none;
+  }
+}
+
+.btn-header {
+  padding: 10px 20px;
+}
+
+/* Petits écrans : l'en-tête tient sur une ligne */
+@media (max-width: 479.98px) {
+  .header {
+    gap: 12px;
+  }
+  .header nav {
+    gap: 12px;
+  }
+  .header .logo img {
+    height: 18px;
+  }
+  .btn-header {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+}

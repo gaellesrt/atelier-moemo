@@ -1,0 +1,9 @@
+---
+// Pied de page sur fond sombre.
+import { LINKS } from '../../config/links';
+import { BRAND } from '../../config/brand';
+---
+<footer class="footer on-dark">
+  <img src="/assets/logo-moemo-white.svg" alt={BRAND.logoAlt} width="2757" height="419" loading="lazy" />
+  <div>{BRAND.name} — {BRAND.tagline} · <a class="link" href={LINKS.email}>{BRAND.email}</a></div>
+</footer>

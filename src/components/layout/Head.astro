@@ -1,0 +1,36 @@
+---
+// Contenu du <head> : métadonnées de base, SEO, icônes, polices préchargées, préférences.
+// Préchargées : les deux fichiers de police visibles dès le premier écran (titre du hero, texte courant).
+import nunitoHero from '@fontsource/nunito/files/nunito-latin-300-normal.woff2?url';
+import manropeBody from '@fontsource/manrope/files/manrope-latin-400-normal.woff2?url';
+import Seo from './Seo.astro';
+import OrgSchema from './OrgSchema.astro';
+import LangPreference from './LangPreference.astro';
+import type { Lang } from '../../i18n';
+import type { Page } from '../../i18n/routes';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+  title: string;
+  description: string;
+  notFound: boolean;
+}
+const { title, description, ...seo } = Astro.props;
+// Couleur de la barre du navigateur mobile : = --cream (un attribut meta ne peut pas lire une variable CSS).
+const THEME_COLOR = '#FFFCF8';
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<Seo title={title} description={description} {...seo} />
+<meta name="theme-color" content={THEME_COLOR} />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="preload" href={nunitoHero} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={manropeBody} as="font" type="font/woff2" crossorigin />
+<OrgSchema />
+<LangPreference />

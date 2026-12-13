@@ -18,36 +18,22 @@ npm run dev       # http://localhost:4321
 npm run build     # génère dist/ ; doit passer sans erreur avant toute PR
 npm run preview   # sert dist/
 npm run check     # contrôle de types (@astrojs/check en devDependency, même commande qu'en CI)
+npm run format    # formate TS, CSS, JSON, Markdown, YAML (Prettier) ; la CI vérifie avec format:check
 ```
 
 Pas de suite de tests. Vérifier visuellement : desktop 1280 px, mobile 390 px, `prefers-reduced-motion`, et JavaScript désactivé.
 
 ## Où est quoi
 
-| Chemin | Rôle |
-|---|---|
-| `src/i18n/ui.ts` | **Tous les textes FR/EN et tous les liens.** Un texte ne s'écrit jamais en dur dans un composant. |
-| `src/layouts/Base.astro` | `<head>` (SEO, hreflang, OG), fond animé, en-tête, Contact, pied de page. |
-| `src/components/Home.astro` | Accueil : hero, problème, approche, services, à propos, confiance. |
-| `src/components/ServicesPage.astro` | Page Services : carte mentoring + parcours en 3 étapes / 7 cartes. |
-| `src/components/Kpi.astro` | Indicateur chiffre / libellé / source. |
-| `src/components/StepArt.astro` | Pictos SVG de l'Approche, repris tels quels de la maquette. |
-| `src/components/MentorCard.astro` | Carte mentoring partagée (accueil : `panel`, Services : `big`). |
-| `src/pages/404.astro` | Page 404 bilingue, non indexée. |
-| `src/styles/global.css` | Tokens (en tête) puis styles par bloc. |
-| `src/scripts/motion.ts` | Tous les effets au scroll. |
-| `public/assets/` | Logos SVG, favicon, icônes, photo, image OG. |
-| `.github/workflows/deploy.yml` | Build + publication GitHub Pages à chaque push sur `main`. |
-| `.github/workflows/check.yml` | Contrôle de types + build sur chaque PR (doit être vert avant de merger). |
-| `.github/dependabot.yml` | Mises à jour mensuelles : 1 PR npm (sans versions majeures) + 1 PR actions GitHub. |
+Voir la section **Structure** du `README.md` (source unique, à tenir à jour à chaque déplacement de fichier) : @README.md
 
 ## Règles de design (handoff « Moemo brief design 5 », à respecter)
 
-- **Source de vérité des textes :** `src/i18n/ui.ts`. Le document « Textes Site Moemo » du handoff n'est plus tenu à jour : en cas d'écart avec lui ou avec une maquette, le repo fait foi.
+- **Source de vérité des textes :** `src/i18n/fr.ts` + `en.ts`. Le document « Textes Site Moemo » du handoff n'est plus tenu à jour : en cas d'écart avec lui ou avec une maquette, le repo fait foi.
 - **Voix :** « moemo » pour la marque, « Gaëlle » pour la personne. Pas de « nous » / « we » pour désigner Gaëlle seule.
-- **Typo :** Nunito (titres, graisses fines 300/400) et Manrope (texte). Pas de serif, sauf exception validée : les témoignages de la page Services (feuilles « papier », Georgia via `--font-quote`). Polices hébergées dans le site via Fontsource (importées dans `Base.astro`) : ne pas réintroduire Google Fonts (vitesse, RGPD). Une nouvelle graisse = un nouvel import.
-- **Couleurs :** utiliser les variables de `global.css` (`--violet` `#6B28E0`, `--violet-bright` `#8F48FF`, `--cream` `#FFFCF8`, `--dark` `#0E0E12`…), jamais une nouvelle valeur en dur.
-- **Italique violet :** réservé au mot *contexte* / *context*. Seule exception validée : « une heure. » dans le titre de la page Services.
+- **Typo :** Nunito (titres, graisses fines 300/400) et Manrope (texte). Pas de serif, sauf exception validée : les témoignages de la page Services (feuilles « papier », Georgia via `--font-quote`). Polices hébergées dans le site via Fontsource (importées dans `layouts/Base.astro`) : ne pas réintroduire Google Fonts (vitesse, RGPD). Une nouvelle graisse = un nouvel import.
+- **Couleurs :** utiliser les variables de `styles/tokens.css` (`--violet` `#6B28E0`, `--violet-bright` `#8F48FF`, `--cream` `#FFFCF8`, `--dark` `#0E0E12`…), jamais une nouvelle valeur en dur (une nuance transparente = `color-mix()` sur un token).
+- **Italique violet :** réservé au mot _contexte_ / _context_. Seule exception validée : « une heure. » dans le titre de la page Services.
 - **Animations :** déclenchées au scroll uniquement. Aucun effet au pointeur (pas de magnétisme, d'inclinaison, de parallaxe souris).
 - **`prefers-reduced-motion` :** couper toutes les animations et afficher les états finaux.
 - **Liens externes :** soulignés violet `#8F48FF` + « ↗ », `target="_blank" rel="noopener"`.
@@ -56,7 +42,7 @@ Pas de suite de tests. Vérifier visuellement : desktop 1280 px, mobile 390 px, 
 
 ## Fonctionnement à connaître
 
-- **Partie sombre (Confiance, Contact, pied de page) :** le fond noir est peint par `motion.ts` sur un canvas fixe, au scroll, pour laisser voir les halos. Le CSS donne un fond sombre de secours tant que la classe `motion-ready` n'est pas posée sur `<html>`. Ne pas supprimer ce secours : sans lui, le texte blanc devient illisible si le JS ne tourne pas.
+- **Partie sombre (Confiance, Contact, pied de page) :** le fond noir est peint par `scripts/motion/backdrop.ts` sur un canvas fixe, au scroll, pour laisser voir les halos. Le CSS donne un fond sombre de secours tant que la classe `motion-ready` n'est pas posée sur `<html>`. Ne pas supprimer ce secours : sans lui, le texte blanc devient illisible si le JS ne tourne pas.
 - **Apparitions :** les éléments `[data-reveal]` ne sont masqués que si `<html>` a la classe `js` (posée par un script inline dans `<head>`).
 - **Langue :** le choix fait via le sélecteur FR · EN est mémorisé (`localStorage` `moemo-lang`). Pas de redirection selon la langue du navigateur, pour ne pas gêner l'indexation de `/en/`.
 
@@ -76,4 +62,7 @@ Pas de suite de tests. Vérifier visuellement : desktop 1280 px, mobile 390 px, 
 
 ## Conventions
 
+- Les fichiers `.astro` ne passent pas par Prettier (son plugin Astro ajoute des espaces dans les éléments inline et change le rendu) : les formater à la main, dans le style existant.
+- Le JS cible uniquement des attributs `data-*`, jamais des classes CSS : renommer une classe ne doit rien casser côté script.
+- Le markup vit dans les composants ; le JS l'anime mais ne le crée pas.
 - Textes des commits, PR et commentaires de code en français.

@@ -4,7 +4,8 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://moemo.io',
-  trailingSlash: 'ignore',
+  // Toutes les URL finissent par « / », comme les liens générés (i18n/routes.ts) et les URL canoniques.
+  trailingSlash: 'always',
   i18n: {
     defaultLocale: 'fr',
     locales: ['fr', 'en'],

@@ -1,0 +1,20 @@
+---
+// Fiche organisation lue par les moteurs de recherche (données structurées schema.org).
+import { BRAND } from '../../config/brand';
+import { LINKS } from '../../config/links';
+
+const site = Astro.site!.origin;
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: BRAND.name,
+  legalName: BRAND.legalName,
+  url: site,
+  logo: site + '/assets/logo-moemo.svg',
+  email: BRAND.email,
+  slogan: BRAND.tagline,
+  founder: { '@type': 'Person', name: BRAND.founder },
+  sameAs: [LINKS.substack, LINKS.youtube],
+};
+---
+<script is:inline type="application/ld+json" set:html={JSON.stringify(org)} />
