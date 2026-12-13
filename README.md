@@ -42,3 +42,7 @@ Le domaine vit uniquement dans ces réglages. En publication par Actions, GitHub
 ## Référence design
 
 Handoff « Moemo brief design 5 » : `README.md`, `DETAILS.md`, maquettes `Accueil` / `Services`, textes validés `Textes Site Moemo` (source de vérité des textes).
+
+## Licence
+
+© Atelier Moemo, tous droits réservés. Dépôt public pour consultation uniquement : code, textes, marque, logos, illustrations et photos ne peuvent pas être réutilisés sans accord écrit. Voir [`LICENSE`](LICENSE).
