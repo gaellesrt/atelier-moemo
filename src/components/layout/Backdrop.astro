@@ -1,0 +1,17 @@
+---
+// Calques de fond fixes : grain papier et halos colorés, animés au scroll par scripts/motion.ts.
+// data-g : x0,y0,x1,y1 (positions de départ et d'arrivée, en % de l'écran), phase, taille. Lu par motion.ts.
+const halos = [
+  { g: '-5,10,44,52,0,62', c: '143 72 255', a: 0.55, s: 62 },
+  { g: '105,15,58,44,1.7,56', c: '255 69 237', a: 0.5, s: 56 },
+  { g: '8,105,40,62,3.1,56', c: '113 245 255', a: 0.55, s: 56 },
+  { g: '100,100,62,64,4.4,42', c: '255 236 72', a: 0.55, s: 42 },
+  { g: '50,-18,50,40,2.4,36', c: '143 72 255', a: 0.45, s: 36 },
+];
+---
+<div class="grain" aria-hidden="true"></div>
+<div class="canvas" data-canvas aria-hidden="true">
+  {halos.map((h) => (
+    <div class="halo" data-g={h.g} style={`--c:${h.c};--a:${h.a};--s:${h.s}vmax`}></div>
+  ))}
+</div>

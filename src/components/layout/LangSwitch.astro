@@ -1,0 +1,25 @@
+---
+// Sélecteur FR · EN. Le choix est mémorisé pour les visites suivantes (relu par LangPreference).
+import { ui, type Lang } from '../../i18n';
+import { href, type Page } from '../../i18n/routes';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+const { lang, page } = Astro.props;
+---
+<div class="lang" role="group" aria-label={ui[lang].nav.langLabel}>
+  {lang === 'fr'
+    ? <><span aria-current="true">FR</span><span class="sep" aria-hidden="true">·</span><a href={href('en', page)} hreflang="en" lang="en" data-lang="en">EN</a></>
+    : <><a href={href('fr', page)} hreflang="fr" lang="fr" data-lang="fr">FR</a><span class="sep" aria-hidden="true">·</span><span aria-current="true">EN</span></>}
+</div>
+
+<script>
+  import { LANG_KEY } from '../../config/storage';
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) =>
+    a.addEventListener('click', () => {
+      try { localStorage.setItem(LANG_KEY, a.dataset.lang!); } catch (e) {}
+    })
+  );
+</script>

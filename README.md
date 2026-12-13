@@ -19,12 +19,13 @@ npm run preview  # sert dist/
 | `src/i18n/routes.ts` | Chemins des pages par langue. |
 | `src/config/links.ts` | Liens externes (agenda, e-mail, Substack…). |
 | `src/config/brand.ts` | Nom, fondatrice, e-mail, tagline. |
-| `src/data/` | Clients et chiffres clés (avec leurs sources). |
+| `src/data/` | Clients, chiffres clés (avec sources), structure du parcours Services. |
+| `src/views/` | Pages complètes (accueil, services), assemblées à partir des sections. |
+| `src/components/sections/` | Une section de page = un composant. |
+| `src/components/layout/` | En-tête, pied de page, contact, `<head>` (SEO, hreflang, OG), fond animé. |
+| `src/components/*.astro` | Briques réutilisées (indicateur, carte mentoring, carte de service, pictos). |
+| `src/layouts/Base.astro` | Gabarit commun qui assemble le tout. |
 | `src/styles/global.css` | Tokens (couleurs, typo, rayons) et styles. |
-| `src/layouts/Base.astro` | `<head>` (SEO, hreflang, OG), fond animé, en-tête, contact, pied de page. |
-| `src/components/Home.astro` | Page d'accueil. |
-| `src/components/ServicesPage.astro` | Page Services. |
-| `src/components/StepArt.astro` | Pictos calligraphiés de l'Approche. |
 | `src/scripts/motion.ts` | Effets au scroll : halos, passage au noir, reveal, nuage de mots, dessin de l'Approche. |
 | `public/assets/` | Logos SVG, favicon, icônes, photo, image OG. |
 

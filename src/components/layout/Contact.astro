@@ -1,0 +1,21 @@
+---
+// Appel final à réserver, commun à toutes les pages, sur fond sombre.
+import { ui, type Lang } from '../../i18n';
+import { LINKS } from '../../config/links';
+import { BRAND } from '../../config/brand';
+
+interface Props {
+  lang: Lang;
+}
+const t = ui[Astro.props.lang];
+---
+<section class="contact" id="contact">
+  <div class="container">
+    <p class="next-move" data-reveal lang="en" style="margin:0">{BRAND.nextMove}</p>
+    <h2 data-reveal>{t.contact.sub}</h2>
+    <a class="btn btn-light" data-reveal href={LINKS.booking} target="_blank" rel="noopener">{t.cta}</a>
+    <div class="small" data-reveal>
+      {t.contact.write}<a class="link" href={LINKS.email}>{BRAND.email}<span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>

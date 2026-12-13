@@ -31,13 +31,14 @@ Pas de suite de tests. Vérifier visuellement : desktop 1280 px, mobile 390 px, 
 | `src/config/links.ts` | Tous les liens externes. |
 | `src/config/brand.ts` | Identité de marque commune aux deux langues (nom, fondatrice, e-mail, tagline). |
 | `src/data/` | Données affichées indépendantes de la langue : clients (`clients.ts`), chiffres et sources (`kpis.ts`). |
-| `src/layouts/Base.astro` | `<head>` (SEO, hreflang, OG), fond animé, en-tête, Contact, pied de page. |
-| `src/components/Home.astro` | Accueil : hero, problème, approche, services, à propos, confiance. |
-| `src/components/ServicesPage.astro` | Page Services : carte mentoring + parcours en 3 étapes / 7 cartes. |
-| `src/components/Kpi.astro` | Indicateur chiffre / libellé / source. |
-| `src/components/StepArt.astro` | Pictos SVG de l'Approche, repris tels quels de la maquette. |
-| `src/components/MentorCard.astro` | Carte mentoring partagée (accueil : `panel`, Services : `big`). |
-| `src/pages/404.astro` | Page 404 bilingue, non indexée. |
+| `src/data/services.ts` | Structure du parcours Services : étapes, cartes, type de chaque carte. |
+| `src/pages/` | Points d'entrée par langue (une ligne chacun) et 404 bilingue non indexée. |
+| `src/views/` | Pages complètes : `HomeView`, `ServicesView`. Assemblent les sections, sans markup propre ou presque. |
+| `src/layouts/Base.astro` | Gabarit commun : polices, styles globaux, assemblage des composants de `layout/`. |
+| `src/components/layout/` | Morceaux du gabarit : `Head` (+ `Seo`, `OrgSchema`, `LangPreference`), `Backdrop`, `Header` (+ `LangSwitch`), `Contact`, `Footer`. |
+| `src/components/sections/` | Une section de page = un composant (`home/`, `services/`). |
+| `src/components/*.astro` | Briques réutilisées : `Kpi`, `MentorCard` (variantes `panel` / `big`), `ServiceCard` (variantes par type), `StepArt` (pictos de l'Approche). |
+| `src/config/storage.ts` | Clés `localStorage` / `sessionStorage`. |
 | `src/styles/global.css` | Tokens (en tête) puis styles par bloc. |
 | `src/scripts/motion.ts` | Tous les effets au scroll. |
 | `public/assets/` | Logos SVG, favicon, icônes, photo, image OG. |
@@ -49,7 +50,7 @@ Pas de suite de tests. Vérifier visuellement : desktop 1280 px, mobile 390 px, 
 
 - **Source de vérité des textes :** `src/i18n/fr.ts` + `en.ts`. Le document « Textes Site Moemo » du handoff n'est plus tenu à jour : en cas d'écart avec lui ou avec une maquette, le repo fait foi.
 - **Voix :** « moemo » pour la marque, « Gaëlle » pour la personne. Pas de « nous » / « we » pour désigner Gaëlle seule.
-- **Typo :** Nunito (titres, graisses fines 300/400) et Manrope (texte). Pas de serif, sauf exception validée : les témoignages de la page Services (feuilles « papier », Georgia via `--font-quote`). Polices hébergées dans le site via Fontsource (importées dans `Base.astro`) : ne pas réintroduire Google Fonts (vitesse, RGPD). Une nouvelle graisse = un nouvel import.
+- **Typo :** Nunito (titres, graisses fines 300/400) et Manrope (texte). Pas de serif, sauf exception validée : les témoignages de la page Services (feuilles « papier », Georgia via `--font-quote`). Polices hébergées dans le site via Fontsource (importées dans `layouts/Base.astro`) : ne pas réintroduire Google Fonts (vitesse, RGPD). Une nouvelle graisse = un nouvel import.
 - **Couleurs :** utiliser les variables de `global.css` (`--violet` `#6B28E0`, `--violet-bright` `#8F48FF`, `--cream` `#FFFCF8`, `--dark` `#0E0E12`…), jamais une nouvelle valeur en dur.
 - **Italique violet :** réservé au mot *contexte* / *context*. Seule exception validée : « une heure. » dans le titre de la page Services.
 - **Animations :** déclenchées au scroll uniquement. Aucun effet au pointeur (pas de magnétisme, d'inclinaison, de parallaxe souris).

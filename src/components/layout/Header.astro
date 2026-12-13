@@ -1,0 +1,30 @@
+---
+// En-tête collant : logo, ancres de l'accueil, sélecteur de langue, bouton de réservation.
+import LangSwitch from './LangSwitch.astro';
+import { ui, type Lang } from '../../i18n';
+import { href, type Page } from '../../i18n/routes';
+import { LINKS } from '../../config/links';
+import { BRAND } from '../../config/brand';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+const { lang, page } = Astro.props;
+const t = ui[lang];
+const home = href(lang);
+// Sur l'accueil, les ancres restent sur la page ; ailleurs, elles pointent vers l'accueil.
+const anchor = (id: string) => (page === '' ? `#${id}` : `${home}#${id}`);
+---
+<header class="header">
+  <a class="logo" href={home} aria-label={t.nav.logoLabel}>
+    <img src="/assets/logo-moemo.svg" alt={BRAND.logoAlt} width="2757" height="419" />
+  </a>
+  <nav aria-label={t.nav.mainLabel}>
+    <a class="nav-link nav-wide" href={anchor('approche')}>{t.nav.approach}</a>
+    <a class="nav-link nav-wide" href={page === 'services' ? '#services' : anchor('services')}>{t.nav.services}</a>
+    <a class="nav-link nav-wide" href={anchor('apropos')}>{t.nav.about}</a>
+    <LangSwitch lang={lang} page={page} />
+    <a class="btn btn-header" href={LINKS.booking} target="_blank" rel="noopener">{t.cta}</a>
+  </nav>
+</header>

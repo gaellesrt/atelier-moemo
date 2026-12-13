@@ -1,0 +1,20 @@
+---
+// Script inline du <head>, exécuté avant l'affichage :
+// 1. pose la classe `js` (les éléments [data-reveal] ne sont masqués qu'avec elle) ;
+// 2. à l'arrivée sur le site, redirige vers la langue choisie précédemment via le sélecteur (voir LangSwitch).
+// Pas de redirection selon la langue du navigateur, pour ne pas gêner l'indexation de /en/.
+import { LANG_KEY, NAV_KEY } from '../../config/storage';
+---
+<script is:inline define:vars={{ LANG_KEY, NAV_KEY }}>
+  document.documentElement.classList.add('js');
+  try {
+    var cur = document.documentElement.lang;
+    var pref = localStorage.getItem(LANG_KEY);
+    var nav = sessionStorage.getItem(NAV_KEY);
+    if (pref && pref !== cur && !nav) {
+      var p = location.pathname.replace(/^\/en(\/|$)/, '/');
+      location.replace((pref === 'en' ? '/en' : '') + p + location.hash);
+    }
+    sessionStorage.setItem(NAV_KEY, '1');
+  } catch (e) {}
+</script>
