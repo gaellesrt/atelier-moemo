@@ -12,9 +12,9 @@ const p = ui[lang].path;
 
 // Présentation de chaque niveau : couleur du trait et taille du point.
 const STAGE_STYLE = {
-  1: { color: '#CDB4FF', size: 18 },
-  2: { color: '#9B6BFF', size: 22 },
-  3: { color: '#6B28E0', size: 26 },
+  1: { color: 'var(--lilac)', size: 18 },
+  2: { color: 'var(--lilac-mid)', size: 22 },
+  3: { color: 'var(--violet)', size: 26 },
 } as const;
 
 let counter = 0;
@@ -35,7 +35,7 @@ const stages = SERVICE_PATH.map((stage, i) => ({
     <div class="stage" style={`--c:${s.color}`}>
       <span class="stage-dot" aria-hidden="true" style={`width:${s.size}px;height:${s.size}px;left:${-(s.size / 2 + 1)}px`}></span>
       <div class="stage-head" data-reveal>
-        <h3 class="stage-name" style="margin:0">{s.label.name}</h3>
+        <h3 class="stage-name">{s.label.name}</h3>
         <span class="level">
           <span class="bars" aria-hidden="true">{[1, 2, 3].map((n) => <span class:list={{ on: n <= s.level }}></span>)}</span>
           {s.label.level}

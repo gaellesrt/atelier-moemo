@@ -17,13 +17,15 @@ interface Props {
   notFound: boolean;
 }
 const { title, description, ...seo } = Astro.props;
+// Couleur de la barre du navigateur mobile : = --cream (un attribut meta ne peut pas lire une variable CSS).
+const THEME_COLOR = '#FFFCF8';
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content={description} />
 <Seo title={title} description={description} {...seo} />
-<meta name="theme-color" content="#FFFCF8" />
+<meta name="theme-color" content={THEME_COLOR} />
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />

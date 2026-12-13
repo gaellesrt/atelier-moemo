@@ -7,7 +7,7 @@ const { num, label, src, srcHref, tag } = Astro.props;
   <span class="kpi-num">{num}</span>
   <div class="kpi-body">
     <span class="kpi-label">{label}</span>
-    {srcHref && <a class="kpi-src" href={srcHref} target="_blank" rel="noopener">{src}<span class="arr" aria-hidden="true" style="margin-left:.25em">↗</span></a>}
+    {srcHref && <a class="kpi-src" href={srcHref} target="_blank" rel="noopener">{src}<span class="arr" aria-hidden="true">↗</span></a>}
     {!srcHref && src && <span class="kpi-src">{src}</span>}
     {tag && <span class="kpi-src-tag">{tag}</span>}
   </div>

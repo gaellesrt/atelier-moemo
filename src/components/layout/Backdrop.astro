@@ -1,18 +1,19 @@
 ---
 // Calques fixes : grain papier, halos colorés et barre de progression, animés au scroll par scripts/motion/backdrop.ts.
 // Chaque halo glisse de `from` vers `to` (x, y en % de l'écran) en oscillant ; `phase` décale l'oscillation.
+// `color` : nom d'un token de couleur de global.css.
 const halos = [
-  { from: [-5, 10], to: [44, 52], phase: 0, color: '143 72 255', alpha: 0.55, size: 62 },
-  { from: [105, 15], to: [58, 44], phase: 1.7, color: '255 69 237', alpha: 0.5, size: 56 },
-  { from: [8, 105], to: [40, 62], phase: 3.1, color: '113 245 255', alpha: 0.55, size: 56 },
-  { from: [100, 100], to: [62, 64], phase: 4.4, color: '255 236 72', alpha: 0.55, size: 42 },
-  { from: [50, -18], to: [50, 40], phase: 2.4, color: '143 72 255', alpha: 0.45, size: 36 },
+  { from: [-5, 10], to: [44, 52], phase: 0, color: 'violet-bright', alpha: 0.55, size: 62 },
+  { from: [105, 15], to: [58, 44], phase: 1.7, color: 'magenta', alpha: 0.5, size: 56 },
+  { from: [8, 105], to: [40, 62], phase: 3.1, color: 'cyan', alpha: 0.55, size: 56 },
+  { from: [100, 100], to: [62, 64], phase: 4.4, color: 'yellow', alpha: 0.55, size: 42 },
+  { from: [50, -18], to: [50, 40], phase: 2.4, color: 'violet-bright', alpha: 0.45, size: 36 },
 ];
 ---
 <div class="grain" aria-hidden="true"></div>
 <div class="canvas" data-canvas aria-hidden="true">
   {halos.map((h) => (
-    <div class="halo" data-halo data-from={h.from.join(',')} data-to={h.to.join(',')} data-phase={h.phase} style={`--c:${h.color};--a:${h.alpha};--s:${h.size}vmax`}></div>
+    <div class="halo" data-halo data-from={h.from.join(',')} data-to={h.to.join(',')} data-phase={h.phase} style={`--c:var(--${h.color});--a:${h.alpha};--s:${h.size}vmax`}></div>
   ))}
 </div>
 <div class="progress" data-progress aria-hidden="true"></div>

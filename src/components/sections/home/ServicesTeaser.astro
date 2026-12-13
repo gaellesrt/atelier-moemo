@@ -20,7 +20,7 @@ const t = ui[lang];
         <h2 class="h2" data-reveal>{t.services.title}<span class="sub">{t.services.titleB}</span></h2>
         <p class="body" data-reveal>{t.services.punch}</p>
         <Kpi {...KPIS.trainedPeople} label={t.services.kpiLabel} />
-        <div style="display:flex"><a class="link see-all" data-reveal href={href(lang, 'services')}>{t.services.seeAll}<span class="arr" aria-hidden="true">↗</span></a></div>
+        <div class="see-all-row"><a class="link see-all" data-reveal href={href(lang, 'services')}>{t.services.seeAll}<span class="arr" aria-hidden="true">↗</span></a></div>
       </div>
       <MentorCard lang={lang} variant="panel" />
     </div>

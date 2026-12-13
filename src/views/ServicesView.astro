@@ -15,7 +15,7 @@ const { lang } = Astro.props;
 const t = ui[lang];
 ---
 <Base lang={lang} page="services" title={t.meta.servicesTitle} description={t.meta.servicesDesc}>
-  <section class="services-page" id="services">
+  <section class="page-section" id="services">
     <div class="container">
       <a class="back" href={href(lang)}><span aria-hidden="true">←</span>{t.nav.home}</a>
       <div class="eyebrow" data-reveal>{t.services.eyebrow}</div>

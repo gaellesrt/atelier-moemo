@@ -1,9 +1,11 @@
 // Fond : halos qui convergent au fil du scroll, passage au noir sur la partie sombre, barre de progression.
 import { clamp, smooth, mix, $$ } from './utils';
 
-/** Couleurs de départ et d'arrivée du fond (= --cream et --dark de global.css). */
-const CREAM = [255, 252, 248];
-const DARK = [14, 14, 18];
+/** Lit un token couleur hexadécimal (#RRGGBB) de global.css en [r, g, b]. */
+const tokenRgb = (name: string) => {
+  const hex = getComputedStyle(document.documentElement).getPropertyValue(name).trim().replace('#', '');
+  return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+};
 
 const pair = (s: string | undefined) => (s || '0,0').split(',').map(Number) as [number, number];
 
@@ -18,6 +20,9 @@ export function initBackdrop(reduce: boolean) {
     phase: Number(el.dataset.phase) || 0,
   }));
   const wobble = reduce ? 0 : 1;
+  // Le fond passe de la crème au noir.
+  const cream = tokenRgb('--cream');
+  const dark = tokenRgb('--dark');
 
   const paint = () => {
     const se = document.scrollingElement || document.documentElement;
@@ -35,7 +40,7 @@ export function initBackdrop(reduce: boolean) {
       // Passage au noir quand le début de la partie sombre traverse le milieu de l'écran.
       const top = darkStart.getBoundingClientRect().top;
       const darkness = clamp((vh * 0.5 - top) / (vh * 0.36));
-      canvas.style.background = `rgb(${mix(CREAM, DARK, darkness).join(',')})`;
+      canvas.style.background = `rgb(${mix(cream, dark, darkness).join(',')})`;
     }
     if (progressBar) progressBar.style.transform = `scaleX(${(maxScroll > 0 ? se.scrollTop / maxScroll : 0).toFixed(4)})`;
   };
