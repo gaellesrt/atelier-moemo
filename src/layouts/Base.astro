@@ -17,6 +17,7 @@ import '../styles/global.css';
 import { ui, type Lang } from '../i18n';
 import { href, type Page } from '../i18n/routes';
 import { LINKS } from '../config/links';
+import { BRAND } from '../config/brand';
 
 interface Props {
   lang: Lang;
@@ -37,13 +38,13 @@ const anchor = (id: string) => (page === '' ? `#${id}` : `${home}#${id}`);
 const org = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'moemo',
-  legalName: 'Atelier Moemo',
+  name: BRAND.name,
+  legalName: BRAND.legalName,
   url: site,
   logo: site + '/assets/logo-moemo.svg',
-  email: 'hello@moemo.io',
-  slogan: 'Context in motion',
-  founder: { '@type': 'Person', name: 'Gaëlle Seret' },
+  email: BRAND.email,
+  slogan: BRAND.tagline,
+  founder: { '@type': 'Person', name: BRAND.founder },
   sameAs: [LINKS.substack, LINKS.youtube],
 };
 const halos = [
@@ -113,13 +114,13 @@ const halos = [
   <div class="page">
     <header class="header">
       <a class="logo" href={home} aria-label={t.nav.logoLabel}>
-        <img src="/assets/logo-moemo.svg" alt="moemo." width="2757" height="419" />
+        <img src="/assets/logo-moemo.svg" alt={BRAND.logoAlt} width="2757" height="419" />
       </a>
-      <nav aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>
+      <nav aria-label={t.nav.mainLabel}>
         <a class="nav-link nav-wide" href={anchor('approche')}>{t.nav.approach}</a>
         <a class="nav-link nav-wide" href={page === 'services' ? '#services' : anchor('services')}>{t.nav.services}</a>
         <a class="nav-link nav-wide" href={anchor('apropos')}>{t.nav.about}</a>
-        <div class="lang" role="group" aria-label="Langue / Language">
+        <div class="lang" role="group" aria-label={t.nav.langLabel}>
           {lang === 'fr'
             ? <><span aria-current="true">FR</span><span class="sep" aria-hidden="true">·</span><a href={href('en', page)} hreflang="en" lang="en" data-lang="en">EN</a></>
             : <><a href={href('fr', page)} hreflang="fr" lang="fr" data-lang="fr">FR</a><span class="sep" aria-hidden="true">·</span><span aria-current="true">EN</span></>}
@@ -135,11 +136,11 @@ const halos = [
       <slot name="dark" />
       <section class="contact" id="contact">
         <div class="container">
-          <p class="next-move" data-reveal lang="en" style="margin:0">This is your next move.</p>
+          <p class="next-move" data-reveal lang="en" style="margin:0">{BRAND.nextMove}</p>
           <h2 data-reveal>{t.contact.sub}</h2>
           <a class="btn btn-light" data-reveal href={LINKS.booking} target="_blank" rel="noopener">{t.cta}</a>
           <div class="small" data-reveal>
-            {t.contact.write}<a class="link" href={LINKS.email}>hello@moemo.io<span class="arr" aria-hidden="true">↗</span></a>
+            {t.contact.write}<a class="link" href={LINKS.email}>{BRAND.email}<span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -147,8 +148,8 @@ const halos = [
     </main>
 
     <footer class="footer on-dark">
-      <img src="/assets/logo-moemo-white.svg" alt="moemo." width="2757" height="419" loading="lazy" />
-      <div>moemo — Context in motion · <a class="link" href={LINKS.email}>hello@moemo.io</a></div>
+      <img src="/assets/logo-moemo-white.svg" alt={BRAND.logoAlt} width="2757" height="419" loading="lazy" />
+      <div>{BRAND.name} — {BRAND.tagline} · <a class="link" href={LINKS.email}>{BRAND.email}</a></div>
     </footer>
   </div>
 

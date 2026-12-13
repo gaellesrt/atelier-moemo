@@ -8,7 +8,7 @@ export const fr = {
     servicesDesc:
       "Du plus léger au plus engagé : mentoring, newsletter, vidéos, formations d'équipe, ateliers de domaines et missions avec Gaëlle Seret.",
   },
-  nav: { approach: 'Approche', services: 'Services', about: 'À propos', home: 'Accueil', langLabel: 'Langue', skip: 'Aller au contenu', logoLabel: 'moemo — accueil' },
+  nav: { approach: 'Approche', services: 'Services', about: 'À propos', home: 'Accueil', langLabel: 'Langue / Language', mainLabel: 'Navigation principale', skip: 'Aller au contenu', logoLabel: 'moemo — accueil' },
   cta: 'Réserver un mentoring',
   notFound: {
     title: 'Page introuvable',
@@ -32,6 +32,9 @@ export const fr = {
     kpi: '45 %',
     kpiLabel: 'des organisations citent des définitions et formats de données incohérents parmi les freins à une donnée de qualité',
     words: {
+      silos: 'Silos',
+      friction: 'Friction',
+      duplication: 'Duplication',
       slower: 'Décisions ralenties',
       rework: 'Retravail',
       misunderstandings: 'Malentendus',
@@ -79,9 +82,11 @@ export const fr = {
   },
   trust: {
     eyebrow: 'Ils travaillent avec Gaëlle',
-    pernod: 'directions financières alignées sur un même domaine',
-    lbc: 'domaines structurés et un modèle opérationnel',
-    ima: 'livre blanc, accessible ici',
+    clients: {
+      pernod: 'directions financières alignées sur un même domaine',
+      lbc: 'domaines structurés et un modèle opérationnel',
+      ima: 'livre blanc, accessible ici',
+    },
     also: 'Et aussi',
     bank: 'un groupe bancaire européen',
     quotes: [

@@ -18,6 +18,8 @@ npm run preview  # sert dist/
 | `src/i18n/fr.ts` + `en.ts` | **Tous les textes FR/EN.** C'est ici qu'on modifie un texte. |
 | `src/i18n/routes.ts` | Chemins des pages par langue. |
 | `src/config/links.ts` | Liens externes (agenda, e-mail, Substack…). |
+| `src/config/brand.ts` | Nom, fondatrice, e-mail, tagline. |
+| `src/data/` | Clients et chiffres clés (avec leurs sources). |
 | `src/styles/global.css` | Tokens (couleurs, typo, rayons) et styles. |
 | `src/layouts/Base.astro` | `<head>` (SEO, hreflang, OG), fond animé, en-tête, contact, pied de page. |
 | `src/components/Home.astro` | Page d'accueil. |

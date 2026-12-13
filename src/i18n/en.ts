@@ -10,7 +10,7 @@ export const en: UI = {
     servicesDesc:
       'From light-touch to fully engaged: mentoring, newsletter, videos, team training, domain workshops and missions with Gaëlle Seret.',
   },
-  nav: { approach: 'Approach', services: 'Services', about: 'About', home: 'Home', langLabel: 'Language', skip: 'Skip to content', logoLabel: 'moemo — home' },
+  nav: { approach: 'Approach', services: 'Services', about: 'About', home: 'Home', langLabel: 'Langue / Language', mainLabel: 'Main navigation', skip: 'Skip to content', logoLabel: 'moemo — home' },
   cta: 'Book a mentoring session',
   notFound: {
     title: 'Page not found',
@@ -34,6 +34,9 @@ export const en: UI = {
     kpi: '45%',
     kpiLabel: 'of organizations cite inconsistent data definitions and formats as a barrier to data quality',
     words: {
+      silos: 'Silos',
+      friction: 'Friction',
+      duplication: 'Duplication',
       slower: 'Slower decisions',
       rework: 'Rework',
       misunderstandings: 'Misunderstandings',
@@ -81,9 +84,11 @@ export const en: UI = {
   },
   trust: {
     eyebrow: 'Trusted by',
-    pernod: 'finance departments aligned on one domain',
-    lbc: 'domains structured and one operating model',
-    ima: 'white paper, available here',
+    clients: {
+      pernod: 'finance departments aligned on one domain',
+      lbc: 'domains structured and one operating model',
+      ima: 'white paper, available here',
+    },
     also: 'And also',
     bank: 'a European banking group',
     quotes: [

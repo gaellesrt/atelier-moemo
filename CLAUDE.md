@@ -29,6 +29,8 @@ Pas de suite de tests. Vérifier visuellement : desktop 1280 px, mobile 390 px, 
 | `src/i18n/fr.ts` + `en.ts` | **Tous les textes FR/EN.** Un texte ne s'écrit jamais en dur dans un composant. `en.ts` est typé par `fr.ts` : une clé manquante casse le build. |
 | `src/i18n/routes.ts` | Chemins des pages par langue (`href`). |
 | `src/config/links.ts` | Tous les liens externes. |
+| `src/config/brand.ts` | Identité de marque commune aux deux langues (nom, fondatrice, e-mail, tagline). |
+| `src/data/` | Données affichées indépendantes de la langue : clients (`clients.ts`), chiffres et sources (`kpis.ts`). |
 | `src/layouts/Base.astro` | `<head>` (SEO, hreflang, OG), fond animé, en-tête, Contact, pied de page. |
 | `src/components/Home.astro` | Accueil : hero, problème, approche, services, à propos, confiance. |
 | `src/components/ServicesPage.astro` | Page Services : carte mentoring + parcours en 3 étapes / 7 cartes. |
