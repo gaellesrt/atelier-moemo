@@ -26,7 +26,7 @@ npm run preview  # sert dist/
 | `src/components/*.astro` | Briques réutilisées (indicateur, carte mentoring, carte de service, pictos). |
 | `src/layouts/Base.astro` | Gabarit commun qui assemble le tout. |
 | `src/styles/global.css` | Tokens (couleurs, typo, rayons) et styles. |
-| `src/scripts/motion.ts` | Effets au scroll : halos, passage au noir, reveal, nuage de mots, dessin de l'Approche. |
+| `src/scripts/motion/` | Effets au scroll, un module par effet : fond et halos, apparitions, nuage de mots, dessin de l'Approche. |
 | `public/assets/` | Logos SVG, favicon, icônes, photo, image OG. |
 
 ## Déploiement

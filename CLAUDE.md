@@ -40,7 +40,7 @@ Pas de suite de tests. Vérifier visuellement : desktop 1280 px, mobile 390 px, 
 | `src/components/*.astro` | Briques réutilisées : `Kpi`, `MentorCard` (variantes `panel` / `big`), `ServiceCard` (variantes par type), `StepArt` (pictos de l'Approche). |
 | `src/config/storage.ts` | Clés `localStorage` / `sessionStorage`. |
 | `src/styles/global.css` | Tokens (en tête) puis styles par bloc. |
-| `src/scripts/motion.ts` | Tous les effets au scroll. |
+| `src/scripts/motion/` | Effets au scroll, un module par effet : `backdrop` (halos, passage au noir, progression), `reveal`, `cloud`, `hand` (dessin de l'Approche) ; `index.ts` les lance. |
 | `public/assets/` | Logos SVG, favicon, icônes, photo, image OG. |
 | `.github/workflows/deploy.yml` | Build + publication GitHub Pages à chaque push sur `main`. |
 | `.github/workflows/check.yml` | Contrôle de types + build sur chaque PR (doit être vert avant de merger). |
@@ -61,7 +61,7 @@ Pas de suite de tests. Vérifier visuellement : desktop 1280 px, mobile 390 px, 
 
 ## Fonctionnement à connaître
 
-- **Partie sombre (Confiance, Contact, pied de page) :** le fond noir est peint par `motion.ts` sur un canvas fixe, au scroll, pour laisser voir les halos. Le CSS donne un fond sombre de secours tant que la classe `motion-ready` n'est pas posée sur `<html>`. Ne pas supprimer ce secours : sans lui, le texte blanc devient illisible si le JS ne tourne pas.
+- **Partie sombre (Confiance, Contact, pied de page) :** le fond noir est peint par `scripts/motion/backdrop.ts` sur un canvas fixe, au scroll, pour laisser voir les halos. Le CSS donne un fond sombre de secours tant que la classe `motion-ready` n'est pas posée sur `<html>`. Ne pas supprimer ce secours : sans lui, le texte blanc devient illisible si le JS ne tourne pas.
 - **Apparitions :** les éléments `[data-reveal]` ne sont masqués que si `<html>` a la classe `js` (posée par un script inline dans `<head>`).
 - **Langue :** le choix fait via le sélecteur FR · EN est mémorisé (`localStorage` `moemo-lang`). Pas de redirection selon la langue du navigateur, pour ne pas gêner l'indexation de `/en/`.
 

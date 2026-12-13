@@ -1,106 +1,13 @@
-// Effets au scroll uniquement (aucun effet au pointeur). Voir DETAILS.md du handoff.
-
-const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-const smooth = (p: number) => p * p * (3 - 2 * p);
-const cosEase = (k: number) => 0.5 - 0.5 * Math.cos(Math.PI * k);
-const mix = (a: number[], b: number[], t: number) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
-const $$ = <T extends Element = HTMLElement>(q: string, root: ParentNode = document) =>
-  Array.from(root.querySelectorAll<T & Element>(q)) as T[];
-
-const CREAM = [255, 252, 248];
-const DARK = [14, 14, 18];
-
-export function initMotion() {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hasIO = 'IntersectionObserver' in window;
-
-  /* ---------- Fond : halos qui convergent + passage au noir ---------- */
-  const canvas = document.querySelector<HTMLElement>('[data-canvas]');
-  const darkStart = document.querySelector<HTMLElement>('[data-dark-start]');
-  const halos = $$<HTMLElement>('[data-g]').map((el) => ({ el, v: el.dataset.g!.split(',').map(Number) }));
-  const bar = document.createElement('div');
-  bar.className = 'progress';
-  bar.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(bar);
-
-  const paint = () => {
-    const se = document.scrollingElement || document.documentElement;
-    const max = se.scrollHeight - se.clientHeight;
-    const vh = window.innerHeight, vw = window.innerWidth;
-    const p = max > 0 ? clamp(se.scrollTop / max) : 0;
-    const e = smooth(p);
-    const w = reduce ? 0 : 1;
-    for (const { el, v } of halos) {
-      const x = (v[0] + (v[2] - v[0]) * e + w * 7 * Math.sin(p * 9.4 + v[4])) * vw / 100;
-      const y = (v[1] + (v[3] - v[1]) * e + w * 6 * Math.cos(p * 8.2 + v[4])) * vh / 100;
-      el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(0.8 + 0.45 * e).toFixed(3)})`;
-      el.style.opacity = (0.22 + 0.78 * Math.pow(p, 1.3)).toFixed(3);
-    }
-    if (darkStart && canvas) {
-      const t = darkStart.getBoundingClientRect().top;
-      const d = clamp((vh * 0.5 - t) / (vh * 0.36));
-      canvas.style.background = `rgb(${mix(CREAM, DARK, d).join(',')})`;
-    }
-    bar.style.transform = `scaleX(${(max > 0 ? se.scrollTop / max : 0).toFixed(4)})`;
-  };
-  let queued = false;
-  const onScroll = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => { queued = false; paint(); });
-  };
-  paint();
-  // Le canvas gère maintenant le fond sombre : la partie noire peut redevenir transparente (voir global.css).
-  if (canvas && darkStart) document.documentElement.classList.add('motion-ready');
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-
-  /* ---------- Reveal ---------- */
-  const reveals = $$<HTMLElement>('[data-reveal]');
-  const show = (el: HTMLElement) => el.classList.add('is-in');
-  if (reduce || !hasIO) reveals.forEach(show);
-  else {
-    const io = new IntersectionObserver((entries) => {
-      let i = 0;
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        const el = e.target as HTMLElement;
-        el.style.transitionDelay = `${i++ * 90}ms`;
-        show(el);
-        el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true });
-        io.unobserve(el);
-      }
-    }, { threshold: 0.1 });
-    reveals.forEach((el) => io.observe(el));
-    // Filet de sécurité : tout ce qui est déjà à l'écran apparaît.
-    setTimeout(() => reveals.forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight) show(el); }), 2500);
-  }
-
-  /* ---------- Nuage de mots ---------- */
-  const cloud = document.querySelector<HTMLElement>('[data-cloud]');
-  if (cloud) {
-    const words = $$<HTMLElement>('[data-word]', cloud);
-    if (reduce || !hasIO) words.forEach(show);
-    else {
-      const io = new IntersectionObserver((entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        words.forEach((w, i) => setTimeout(() => show(w), 300 + i * 140));
-        io.disconnect();
-      }, { threshold: 0.2 });
-      io.observe(cloud);
-    }
-  }
-
-  /* ---------- Approche : dessins calligraphiques pilotés par le scroll ---------- */
-  initHand(reduce);
-}
+// Approche : pictos calligraphiés dessinés au fil du scroll, avec une plume qui suit le trait.
+// Sur grand écran, le bloc est épinglé (sticky) le temps du dessin.
+import { clamp, cosEase, $$ } from './utils';
 
 type Item =
   | { kind: 'path'; el: SVGPathElement; a: number; b: number; len: number }
   | { kind: 'grow'; el: SVGGElement; a: number; b: number }
   | { kind: 'fade'; el: HTMLElement; a: number; b: number };
 
-function initHand(reduce: boolean) {
+export function initHand(reduce: boolean) {
   const box = document.querySelector<HTMLElement>('[data-handbox]');
   if (!box) return;
   const pin = box.closest<HTMLElement>('[data-pin]');

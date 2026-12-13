@@ -1,6 +1,6 @@
 ---
-// Calques de fond fixes : grain papier et halos colorés, animés au scroll par scripts/motion.ts.
-// data-g : x0,y0,x1,y1 (positions de départ et d'arrivée, en % de l'écran), phase, taille. Lu par motion.ts.
+// Calques de fond fixes : grain papier et halos colorés, animés au scroll par scripts/motion/backdrop.ts.
+// data-g : x0,y0,x1,y1 (départ et arrivée, en % de l'écran), phase de l'oscillation ; la 6e valeur n'est pas lue (voir backdrop.ts).
 const halos = [
   { g: '-5,10,44,52,0,62', c: '143 72 255', a: 0.55, s: 62 },
   { g: '105,15,58,44,1.7,56', c: '255 69 237', a: 0.5, s: 56 },
