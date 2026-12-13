@@ -22,5 +22,8 @@
   },
   "overrides": {
     "@astrojs/language-server": "~2.16.16"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
