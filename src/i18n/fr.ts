@@ -78,6 +78,7 @@ export const fr = {
     p1: "Gaëlle Seret commence sa carrière en portant des sujets transverses, entre métiers, produit et data. À travers ses expériences, elle observe la fragilité de la cohérence d'un système, la difficulté des acteurs à se comprendre et à partager un langage commun.",
     p2a: "Elle fonde l'atelier ",
     p2b: " avec l'ambition de faire travailler les disciplines ensemble au cœur des entreprises : métiers, produit, tech et données.",
+    kpi: '2 500',
     kpiLabel: 'lecteurs dans 97 pays',
   },
   trust: {

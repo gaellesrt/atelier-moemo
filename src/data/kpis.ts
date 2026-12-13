@@ -9,9 +9,9 @@ export interface KpiData {
 }
 
 export const KPIS = {
-  /** Le chiffre lui-même est traduit (format « 45 % » / « 45% ») : voir i18n problem.kpi. */
+  /** Quand le format du nombre dépend de la langue (« 45 % » / « 45% », « 2 500 » / « 2,500 »), le chiffre est dans i18n. */
   dataQuality: { src: 'Precisely · 2025', srcHref: LINKS.precisely },
   governedFlows: { num: '400 → 35', src: 'Decathlon' },
   trainedPeople: { num: '40+', src: 'Decathlon' },
-  newsletterReaders: { num: '2 500', tag: 'Newsletter' },
+  newsletterReaders: { tag: 'Newsletter' },
 } satisfies Record<string, KpiData>;

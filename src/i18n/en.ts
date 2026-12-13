@@ -80,6 +80,7 @@ export const en: UI = {
     p1: "Gaëlle Seret began her career on cross-functional topics, between business, product and data. Along the way, she saw how fragile a system's coherence can be, and how hard it is for people to understand each other and share a common language.",
     p2a: 'She founded the ',
     p2b: ' studio to help disciplines work together at the heart of companies: business, product, tech and data.',
+    kpi: '2,500',
     kpiLabel: 'readers in 97 countries',
   },
   trust: {
