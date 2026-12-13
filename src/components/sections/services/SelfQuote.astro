@@ -1,0 +1,20 @@
+---
+// Citation de Gaëlle, en grand sur fond sombre (passée dans le slot « dark » du layout).
+import { ui, type Lang } from '../../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const self = ui[lang].trust.self;
+---
+<section class="testimonial-wrap self-wrap" aria-labelledby="self-title">
+  <div class="container">
+    <h2 class="eyebrow" id="self-title" data-reveal>{self.eyebrow}</h2>
+    <figure class="self-quote" data-reveal>
+      <span class="self-quote-mark" aria-hidden="true">“</span>
+      <blockquote><p>{self.text}</p></blockquote>
+      <figcaption>{self.by}</figcaption>
+    </figure>
+  </div>
+</section>

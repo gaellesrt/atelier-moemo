@@ -1,0 +1,25 @@
+---
+// Page d'accueil : assemble les sections dans l'ordre de lecture.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/sections/home/Hero.astro';
+import Problem from '../components/sections/home/Problem.astro';
+import Approach from '../components/sections/home/Approach.astro';
+import ServicesTeaser from '../components/sections/home/ServicesTeaser.astro';
+import About from '../components/sections/home/About.astro';
+import Trust from '../components/sections/home/Trust.astro';
+import { ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<Base lang={lang} page="" title={t.meta.homeTitle} description={t.meta.homeDesc}>
+  <Hero lang={lang} />
+  <Problem lang={lang} />
+  <Approach lang={lang} />
+  <ServicesTeaser lang={lang} />
+  <About lang={lang} />
+  <Trust lang={lang} slot="dark" />
+</Base>

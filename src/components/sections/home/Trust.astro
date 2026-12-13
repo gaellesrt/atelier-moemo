@@ -1,0 +1,30 @@
+---
+// Confiance : références clients sur fond sombre (passée dans le slot « dark » du layout).
+import { CLIENTS, OTHER_CLIENTS } from '../../../data/clients';
+import { ui, type Lang } from '../../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<section class="trust" aria-labelledby="trust-title">
+  <div class="container">
+    <h2 class="eyebrow" id="trust-title" data-reveal style="margin:0">{t.trust.eyebrow}</h2>
+    <div class="clients">
+      {CLIENTS.map((c) => (
+        <div class="client" data-reveal>
+          <div class="client-name">{c.name}</div>
+          <div class="kpi"><span class="kpi-num">{c.num}</span><span class="kpi-label">{c.href
+            ? <a class="link" href={c.href} target="_blank" rel="noopener">{t.trust.clients[c.label]}<span class="arr" aria-hidden="true">↗</span></a>
+            : t.trust.clients[c.label]}</span></div>
+        </div>
+      ))}
+    </div>
+    <p class="clients-also" data-reveal>
+      <span class="clients-also-label">{t.trust.also}</span>{' '}
+      {OTHER_CLIENTS.map((name) => <><span>{name}</span>{' '}</>)}<span class="also-item"><span class="dot" aria-hidden="true"></span>{t.trust.bank}</span>
+    </p>
+  </div>
+</section>

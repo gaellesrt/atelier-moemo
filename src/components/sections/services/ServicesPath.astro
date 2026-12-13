@@ -1,0 +1,49 @@
+---
+// Parcours Services : jauge d'engagement puis les étapes et leurs cartes, numérotées en continu.
+import ServiceCard from '../../ServiceCard.astro';
+import { SERVICE_PATH } from '../../../data/services';
+import { ui, type Lang } from '../../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = ui[lang].path;
+
+// Présentation de chaque niveau : couleur du trait et taille du point.
+const STAGE_STYLE = {
+  1: { color: '#CDB4FF', size: 18 },
+  2: { color: '#9B6BFF', size: 22 },
+  3: { color: '#6B28E0', size: 26 },
+} as const;
+
+let counter = 0;
+const stages = SERVICE_PATH.map((stage, i) => ({
+  ...stage,
+  ...STAGE_STYLE[stage.level],
+  label: p.stages[i],
+  cards: stage.cards.map((card) => ({ card, num: String(++counter).padStart(2, '0') })),
+}));
+---
+<div class="path-head" data-reveal>
+  <h2 class="h2">{p.title}<span class="sub">{p.titleB}</span></h2>
+  <div class="gauge" aria-hidden="true">{p.light}<span class="bar"></span>{p.engaged}</div>
+</div>
+
+<div>
+  {stages.map((s) => (
+    <div class="stage" style={`--c:${s.color}`}>
+      <span class="stage-dot" aria-hidden="true" style={`width:${s.size}px;height:${s.size}px;left:${-(s.size / 2 + 1)}px`}></span>
+      <div class="stage-head" data-reveal>
+        <h3 class="stage-name" style="margin:0">{s.label.name}</h3>
+        <span class="level">
+          <span class="bars" aria-hidden="true">{[1, 2, 3].map((n) => <span class:list={{ on: n <= s.level }}></span>)}</span>
+          {s.label.level}
+        </span>
+      </div>
+      <div class="cards">
+        {s.cards.map(({ card, num }) => <ServiceCard lang={lang} card={card} num={num} />)}
+      </div>
+    </div>
+  ))}
+</div>

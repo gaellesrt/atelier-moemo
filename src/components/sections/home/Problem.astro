@@ -1,0 +1,49 @@
+---
+// Le problème : constat, chiffre clé et nuage de mots animé.
+import Kpi from '../../Kpi.astro';
+import { KPIS } from '../../../data/kpis';
+import { ui, type Lang } from '../../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const w = t.problem.words;
+// Nuage : position (%), taille (cqw), style, durée et déphasage du flottement
+const cloud = [
+  { txt: w.slower, l: 2, top: 6, s: 5.4, cls: 'w-violet', d: 9, dl: -0.5 },
+  { txt: w.rework, l: 74, top: 5, s: 3.8, cls: 'w-violet', d: 11, dl: -0.6 },
+  { txt: w.duplication, l: 60, top: 19, s: 6, cls: 'w-ink', d: 10, dl: -1.9 },
+  { txt: w.friction, l: 27, top: 34, s: 11, cls: 'w-ink', d: 13, dl: -4.4 },
+  { txt: w.silos, l: 4, top: 41, s: 4.6, cls: '', d: 8, dl: -3.3 },
+  { txt: w.misunderstandings, l: 60, top: 57, s: 4.2, cls: '', d: 12, dl: -6.8 },
+  { txt: w.underused, l: 6, top: 63, s: 4.2, cls: '', d: 10, dl: -6.3 },
+  { txt: w.trust, l: 40, top: 79, s: 3.8, cls: '', d: 9, dl: -7.1 },
+  { txt: w.delays, l: 82, top: 80, s: 3.8, cls: '', d: 12, dl: -9.6 },
+  { txt: w.kpis, l: 2, top: 89, s: 3.8, cls: '', d: 11, dl: -9.8 },
+];
+const cloudLabel = [
+  w.silos, w.slower, w.rework, w.friction, w.misunderstandings, w.underused, w.trust, w.duplication, w.delays, w.kpis,
+].join(', ');
+
+---
+<section class="section" id="probleme">
+  <div class="container">
+    <div class="eyebrow" data-reveal>{t.problem.eyebrow}</div>
+    <div class="split">
+      <div class="split-text">
+        <h2 class="h2" data-reveal>{t.problem.title}<span class="sub">{t.problem.titleB}<span class="ctx">{t.problem.titleCtx}</span>.</span></h2>
+        <p class="body" data-reveal>{t.problem.text}</p>
+        <Kpi {...KPIS.dataQuality} num={t.problem.kpi} label={t.problem.kpiLabel} />
+      </div>
+      <div class="cloud-panel dots" data-reveal>
+        <div class="cloud" data-cloud role="img" aria-label={cloudLabel}>
+          {cloud.map((c) => (
+            <span data-word aria-hidden="true" class={c.cls} style={`left:${c.l}%;top:${c.top}%;font-size:${c.s}cqw;--d:${c.d}s;--dl:${c.dl}s`}>{c.txt}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

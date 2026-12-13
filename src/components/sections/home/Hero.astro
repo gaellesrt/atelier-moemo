@@ -1,0 +1,30 @@
+---
+// Hero : tagline, titre écrit à la plume, accroche et appels à l'action.
+import { LINKS } from '../../../config/links';
+import { BRAND } from '../../../config/brand';
+import { ui, type Lang } from '../../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-halos" aria-hidden="true"><span class="h1"></span><span class="h2x"></span><span class="h3"></span></div>
+  <div class="container">
+    <div class="hero-eyebrow" data-reveal lang="en">{BRAND.tagline}</div>
+    <h1 class="hero-title" id="hero-title">
+      <span class="sr-only">{t.hero.titleFull}</span>
+      <span class="ink" aria-hidden="true">
+        <span class="ink-text">{t.hero.titleA}<span class="ctx">{t.hero.titleCtx}</span>{t.hero.titleB}</span>
+        <span class="ink-pen"></span>
+      </span>
+    </h1>
+    <p class="hero-sub" data-reveal>{t.hero.sub}</p>
+    <div class="hero-actions" data-reveal>
+      <a class="btn btn-hero" href={LINKS.booking} target="_blank" rel="noopener">{t.cta}</a>
+      <a class="link" href="#services">{t.hero.explore}<span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>

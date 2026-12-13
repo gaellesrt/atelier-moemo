@@ -1,0 +1,31 @@
+---
+// À propos : photo, parcours de Gaëlle et chiffre de la newsletter.
+import Kpi from '../../Kpi.astro';
+import { BRAND } from '../../../config/brand';
+import { KPIS } from '../../../data/kpis';
+import { ui, type Lang } from '../../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<section class="section" id="apropos">
+  <div class="container">
+    <div class="eyebrow" data-reveal>{t.about.eyebrow}</div>
+    <div class="about-row">
+      <div class="photo" data-reveal>
+        <div class="blob" aria-hidden="true"></div>
+        <img src="/assets/gaelle-seret.webp" alt={BRAND.founder} width="409" height="409" loading="lazy" decoding="async" />
+      </div>
+      <div class="about-text">
+        <h2 class="h2" data-reveal>{t.about.title}<span class="sub">{t.about.titleB}</span></h2>
+        <p class="body" data-reveal>{t.about.p1}</p>
+        <p class="body" data-reveal>{t.about.p2a}<strong>{BRAND.name}</strong>{t.about.p2b}</p>
+        <div class="signature" data-reveal>{BRAND.founder}</div>
+        <Kpi {...KPIS.newsletterReaders} label={t.about.kpiLabel} />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+// Carte du parcours Services. Trois variantes selon le type de service (voir data/services.ts).
+import { ui, type Lang } from '../i18n';
+import type { ServiceCardRef } from '../data/services';
+
+interface Props {
+  lang: Lang;
+  card: ServiceCardRef;
+  /** Numéro affiché, ex. « 03 ». */
+  num: string;
+}
+const { lang, card, num } = Astro.props;
+const p = ui[lang].path;
+---
+{card.kind === 'resource' && (
+  <a class="card" data-reveal href={card.href} target="_blank" rel="noopener">
+    <div class="card-num">{num}</div>
+    <h4 class="card-h">{p[card.key].title}</h4>
+    <p class="grow">{p[card.key].text}</p>
+    <span class="card-cta"><span class="dot"></span>{p[card.key].cta} ↗</span>
+  </a>
+)}
+{card.kind === 'format' && (
+  <div class="card" data-reveal>
+    <div class="card-top"><span class="card-num">{num}</span>{' '}<span class="duration"><span class="dot"></span>{p[card.key].duration}</span></div>
+    <h4 class="card-h">{p[card.key].title}</h4>
+    <p>{p[card.key].text}</p>
+    <div class="tags">{p[card.key].tags.map((tag) => <span>{tag}</span>)}</div>
+  </div>
+)}
+{card.kind === 'mission' && (
+  <div class="card" data-reveal>
+    <div class="card-num">{num}</div>
+    <h4 class="card-h">{p[card.key].title}</h4>
+    <p>{p[card.key].text}</p>
+    <div class="example"><span>{p.example}</span>{' '}<span>{p[card.key].example}</span></div>
+  </div>
+)}

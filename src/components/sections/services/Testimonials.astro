@@ -1,0 +1,23 @@
+---
+// Témoignages clients en feuilles « papier » sur fond sombre (passés dans le slot « dark » du layout).
+import { ui, type Lang } from '../../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].trust;
+---
+<section class="testimonial-wrap" aria-labelledby="testimonial-title">
+  <div class="container">
+    <h2 class="eyebrow" id="testimonial-title" data-reveal>{t.quoteEyebrow}</h2>
+    <div class="testimonials">
+      {t.quotes.map((q) => (
+        <figure class="testimonial" data-reveal>
+          <blockquote><p>{q.text}</p></blockquote>
+          <figcaption>{q.by}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
