@@ -43,7 +43,8 @@ Pas de suite de tests. Vérifier visuellement : desktop 1280 px, mobile 390 px, 
 
 ## Règles de design (handoff « Moemo brief design 5 », à respecter)
 
-- **Source de vérité des textes :** le document « Textes Site Moemo » du handoff. En cas d'écart avec une maquette, ce document fait foi.
+- **Source de vérité des textes :** `src/i18n/ui.ts`. Le document « Textes Site Moemo » du handoff n'est plus tenu à jour : en cas d'écart avec lui ou avec une maquette, le repo fait foi.
+- **Voix :** « moemo » pour la marque, « Gaëlle » pour la personne. Pas de « nous » / « we » pour désigner Gaëlle seule.
 - **Typo :** Nunito (titres, graisses fines 300/400) et Manrope (texte). Pas de serif, sauf exception validée : les témoignages de la page Services (feuilles « papier », Georgia via `--font-quote`). Polices hébergées dans le site via Fontsource (importées dans `Base.astro`) : ne pas réintroduire Google Fonts (vitesse, RGPD). Une nouvelle graisse = un nouvel import.
 - **Couleurs :** utiliser les variables de `global.css` (`--violet` `#6B28E0`, `--violet-bright` `#8F48FF`, `--cream` `#FFFCF8`, `--dark` `#0E0E12`…), jamais une nouvelle valeur en dur.
 - **Italique violet :** réservé au mot *contexte* / *context*. Seule exception validée : « une heure. » dans le titre de la page Services.

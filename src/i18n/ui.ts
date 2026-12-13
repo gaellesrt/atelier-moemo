@@ -1,4 +1,4 @@
-// Source de vérité : « Textes Site Moemo » (handoff design v5).
+// Source de vérité des textes du site (remplace « Textes Site Moemo », handoff design v5).
 export const LINKS = {
   booking: 'https://calendar.app.google/4P69UCPa46jLFiR57',
   email: 'mailto:hello@moemo.io',
