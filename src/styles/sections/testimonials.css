@@ -1,0 +1,22 @@
+/* Citation de Gaëlle et témoignages clients (page Services). */
+.testimonial-wrap { padding: 0 var(--gutter); text-align: center; }
+.testimonial-wrap .eyebrow { margin: 0; letter-spacing: .24em; color: var(--grey-light); }
+/* Citation de Gaëlle : sa voix, dans la typo de la marque, grande et centrée, sans feuille (≠ témoignages clients). */
+.self-wrap { margin-bottom: clamp(96px, 16vh, 180px); }
+.self-quote { margin: clamp(28px, 5vh, 48px) auto 0; max-width: 860px; }
+.self-quote-mark { display: block; height: .5em; font-family: var(--font-title); font-weight: 300; font-size: clamp(88px, 10vw, 140px); line-height: .9; color: var(--violet-on-dark); }
+.self-quote blockquote { margin: 0; }
+.self-quote p { margin: 0; font-family: var(--font-title); font-weight: 300; font-size: clamp(24px, 2.8vw, 38px); line-height: 1.35; letter-spacing: -.02em; color: var(--white); text-wrap: balance; }
+.self-quote figcaption { margin-top: 28px; font-weight: 800; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--grey-light); }
+.self-quote figcaption::before { content: ''; display: block; width: 40px; height: 1px; margin: 0 auto 20px; background: var(--violet-on-dark); }
+/* Témoignages : feuilles de papier posées sur le fond sombre, mise en page de livre (serif, justifié, lettrine). */
+.testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(32px, 4vw, 56px); align-items: start; max-width: 1040px; margin: clamp(36px, 6vh, 64px) auto 0; text-align: left; }
+.testimonial { margin: 0; padding: clamp(32px, 4vw, 52px) clamp(28px, 3.6vw, 48px) clamp(28px, 3vw, 40px); background-color: var(--cream); border-radius: 3px; box-shadow: var(--shadow-paper); rotate: -1.2deg; }
+.testimonial:nth-child(2n) { rotate: 1deg; margin-top: clamp(0px, 6vw, 72px); }
+.testimonial blockquote { margin: 0; }
+.testimonial p { margin: 0; font-family: var(--font-quote); font-size: clamp(17px, 1.35vw, 19px); line-height: 1.7; color: var(--ink); text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
+.testimonial p::first-letter { float: left; font-size: 3.6em; line-height: .82; padding: .06em .1em 0 0; color: var(--violet); }
+.testimonial figcaption { margin-top: 24px; font-family: var(--font-quote); font-style: italic; font-size: 16px; color: var(--text); text-align: right; }
+.testimonial figcaption::before { content: '— '; }
+/* Colonne étroite : le justifié creuse des trous entre les mots, on aligne à gauche. */
+@media (max-width: 600px) { .testimonial p { text-align: left; } }

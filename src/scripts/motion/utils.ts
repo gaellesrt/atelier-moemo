@@ -7,5 +7,5 @@ export const mix = (a: number[], b: number[], t: number) => a.map((x, i) => Math
 export const $$ = <T extends Element = HTMLElement>(q: string, root: ParentNode = document) =>
   Array.from(root.querySelectorAll<T & Element>(q)) as T[];
 
-/** Affiche un élément masqué au départ (voir `.js [data-reveal]` dans global.css). */
+/** Affiche un élément masqué au départ (voir `.js [data-reveal]` dans styles/motion.css). */
 export const show = (el: HTMLElement) => el.classList.add('is-in');

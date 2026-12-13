@@ -1,0 +1,20 @@
+/* Boutons et liens soulignés. */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-text); font-weight: 700;
+  color: var(--white); background: var(--ink); text-decoration: none; border-radius: 999px; white-space: nowrap;
+  transition: background .25s ease, gap .35s var(--ease-soft);
+}
+.btn:hover { color: var(--white); background: var(--btn-hover); }
+.btn-hero { font-size: 14px; padding: 11px 20px; }
+.btn-card { font-size: 16px; padding: 16px 30px; }
+.btn-light { font-size: 18px; color: var(--ink); background: var(--white); padding: 20px clamp(32px, 6vw, 44px); }
+.btn-light:hover { color: var(--ink); background: var(--btn-light-hover); }
+
+.link {
+  display: inline-flex; align-items: center; color: var(--text); font-weight: 600; text-decoration: none;
+  border-bottom: 1px solid var(--violet-bright); line-height: 1.4; padding-bottom: 1px; transition: color .25s ease;
+}
+.link:hover { color: var(--violet); }
+.link .arr, .kpi-src .arr { margin-left: .25em; }
+.on-dark .link, .on-dark .link:hover { color: var(--white); }
+.on-dark .link:hover { color: var(--link-on-dark-hover); }

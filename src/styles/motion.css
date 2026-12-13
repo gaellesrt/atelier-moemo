@@ -1,0 +1,19 @@
+/* Animations : images clés, états initiaux posés seulement si le JS est actif, prefers-reduced-motion. */
+@keyframes drift1 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-9vw, 6vh) scale(1.12); } 100% { transform: translate(5vw, 10vh) scale(.94); } }
+@keyframes drift2 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-14vw, -8vh) scale(.9); } 100% { transform: translate(-4vw, 6vh) scale(1.15); } }
+@keyframes drift3 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(12vw, -6vh) scale(1.18); } 100% { transform: translate(20vw, 4vh) scale(.92); } }
+@keyframes floaty { 0% { transform: translate(0, 0); } 33% { transform: translate(.6cqw, -.8cqw); } 66% { transform: translate(-.5cqw, .5cqw); } 100% { transform: translate(0, 0); } }
+@keyframes inkwrite { from { clip-path: inset(-20% 100% -20% -2%); } to { clip-path: inset(-20% -2% -20% -2%); } }
+@keyframes penstay { from { left: 0; } to { left: calc(100% + .04em); } }
+
+/* États initiaux posés uniquement quand le JS est actif */
+.js [data-reveal] { opacity: 0; transform: translateY(48px); transition: opacity .7s ease, transform 1s var(--ease-out); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+.js .cloud [data-word] { opacity: 0; scale: .6; transition: opacity .8s ease, scale 1s cubic-bezier(.22, 1.4, .36, 1); }
+.js .cloud [data-word].is-in { opacity: 1; scale: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .js [data-reveal], .js .cloud [data-word] { opacity: 1; transform: none; scale: 1; }
+}

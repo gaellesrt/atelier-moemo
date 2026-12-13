@@ -1,7 +1,7 @@
 // Fond : halos qui convergent au fil du scroll, passage au noir sur la partie sombre, barre de progression.
 import { clamp, smooth, mix, $$ } from './utils';
 
-/** Lit un token couleur hexadécimal (#RRGGBB) de global.css en [r, g, b]. */
+/** Lit un token couleur hexadécimal (#RRGGBB) de styles/tokens.css en [r, g, b]. */
 const tokenRgb = (name: string) => {
   const hex = getComputedStyle(document.documentElement).getPropertyValue(name).trim().replace('#', '');
   return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -51,7 +51,7 @@ export function initBackdrop(reduce: boolean) {
     requestAnimationFrame(() => { queued = false; paint(); });
   };
   paint();
-  // Le canvas gère maintenant le fond sombre : la partie noire peut redevenir transparente (voir global.css).
+  // Le canvas gère maintenant le fond sombre : la partie noire peut redevenir transparente (voir styles/layout/dark-zone.css).
   if (canvas && darkStart) document.documentElement.classList.add('motion-ready');
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);

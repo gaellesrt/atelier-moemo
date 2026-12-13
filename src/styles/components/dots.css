@@ -1,0 +1,9 @@
+/* Papier carnet à points (panneaux de l'accueil). */
+/* Papier carnet à points */
+.dots {
+  border-radius: var(--radius-panel);
+  background-color: color-mix(in srgb, var(--cream) 72%, transparent);
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 11%, transparent) 1px, transparent 1.4px);
+  background-size: 16px 16px; background-position: -8px -8px;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}

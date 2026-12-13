@@ -33,7 +33,7 @@ npm run check    # contrôle de types (comme en CI)
 | `src/components/*.astro` | Briques réutilisées : `Kpi`, `MentorCard` (variantes `panel` / `big`), `ServiceCard` (variantes par type), `StepArt` (choisit le picto d'une étape ; un fichier par picto dans `step-art/`). |
 | `src/config/storage.ts` | Clés `localStorage` / `sessionStorage`. |
 | `src/config/breakpoints.ts` | Points de rupture utilisés par le JS (à garder synchronisés avec les `@media` du CSS). |
-| `src/styles/global.css` | Tokens (en tête) puis styles par bloc. |
+| `src/styles/` | `tokens.css` (seul endroit des valeurs brutes de couleur), `base.css`, puis un fichier par bloc dans `layout/`, `components/`, `sections/` (mêmes noms que les composants), `motion.css`. `global.css` les importe dans l'ordre de la cascade. |
 | `src/scripts/motion/` | Effets au scroll, un module par effet : `backdrop` (halos, passage au noir, progression), `reveal`, `cloud`, `hand` (dessin de l'Approche) ; `index.ts` les lance. |
 | `public/assets/` | Logos SVG, favicon, icônes, photo, image OG. |
 | `.github/workflows/deploy.yml` | Build + publication GitHub Pages à chaque push sur `main`. |

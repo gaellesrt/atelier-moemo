@@ -14,9 +14,9 @@ const PIN_SPACE = '140vh';
 /** Marge minimale entre le bloc épinglé et le haut / bas de l'écran (px). */
 const PIN_MARGIN = 140;
 const PIN_MIN_TOP = 64;
-/** Pas du papier à points (px), voir .dots dans global.css. */
+/** Pas du papier à points (px), voir styles/components/dots.css. */
 const DOT_GRID = 16;
-/** Taille de la plume (px), voir .pen dans global.css. */
+/** Taille de la plume (px), voir styles/sections/approach.css. */
 const PEN_RADIUS = 6;
 /** Lissage : part de l'écart rattrapée à chaque image. */
 const FOLLOW = 0.06;
