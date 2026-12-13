@@ -19,6 +19,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Formatage (Prettier)
+        run: npm run format:check
       - name: Contrôle de types (astro check)
         run: npm run check
       - name: Build

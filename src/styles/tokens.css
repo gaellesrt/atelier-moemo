@@ -1,25 +1,25 @@
 /* Tokens : couleurs, typo, formes, mise en page, motion. Seul endroit où une valeur brute de couleur est permise. */
 :root {
   /* Couleurs */
-  --cream: #FFFCF8;
+  --cream: #fffcf8;
   --ink: #141418;
-  --text: #3A3A42;
-  --grey: #6E6E78;
-  --grey-light: #B6B6BF;
-  --violet: #6B28E0;
-  --violet-bright: #8F48FF;
-  --violet-on-dark: #B58CFF;
-  --lilac: #CDB4FF;
-  --lilac-mid: #9B6BFF;
-  --lilac-wash: #F1E9FF;
-  --dark: #0E0E12;
-  --btn-hover: #2A2A32;
-  --magenta: #FF45ED;
-  --cyan: #71F5FF;
-  --yellow: #FFEC48;
+  --text: #3a3a42;
+  --grey: #6e6e78;
+  --grey-light: #b6b6bf;
+  --violet: #6b28e0;
+  --violet-bright: #8f48ff;
+  --violet-on-dark: #b58cff;
+  --lilac: #cdb4ff;
+  --lilac-mid: #9b6bff;
+  --lilac-wash: #f1e9ff;
+  --dark: #0e0e12;
+  --btn-hover: #2a2a32;
+  --magenta: #ff45ed;
+  --cyan: #71f5ff;
+  --yellow: #ffec48;
   --white: #fff;
-  --btn-light-hover: #EDE7F7;
-  --link-on-dark-hover: #D9C2FF;
+  --btn-light-hover: #ede7f7;
+  --link-on-dark-hover: #d9c2ff;
 
   /* Typo */
   --font-title: 'Nunito', system-ui, sans-serif;
@@ -30,9 +30,9 @@
   /* Formes */
   --radius-card: 28px;
   --radius-panel: 32px;
-  --shadow-card: 0 10px 36px rgba(60, 30, 90, .08);
-  --shadow-panel: 0 18px 60px rgba(60, 30, 90, .10);
-  --shadow-paper: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 24px 60px rgba(0, 0, 0, .45), 0 2px 6px rgba(0, 0, 0, .3);
+  --shadow-card: 0 10px 36px rgba(60, 30, 90, 0.08);
+  --shadow-panel: 0 18px 60px rgba(60, 30, 90, 0.1);
+  --shadow-paper: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 24px 60px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
 
   /* Mise en page */
   --gutter: 6vw;
@@ -40,8 +40,8 @@
   --section-pad: clamp(64px, 9vh, 112px) var(--gutter);
 
   /* Motion */
-  --ease-out: cubic-bezier(.16, 1, .3, 1);
-  --ease-soft: cubic-bezier(.22, 1, .36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Points de rupture (les @media ne peuvent pas lire de variable) :

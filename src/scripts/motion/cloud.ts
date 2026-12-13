@@ -5,11 +5,17 @@ export function initCloud(reduce: boolean) {
   const cloud = document.querySelector<HTMLElement>('[data-cloud]');
   if (!cloud) return;
   const words = $$<HTMLElement>('[data-word]', cloud);
-  if (reduce) { words.forEach(show); return; }
-  const io = new IntersectionObserver((entries) => {
-    if (!entries.some((e) => e.isIntersecting)) return;
-    words.forEach((word, i) => setTimeout(() => show(word), 300 + i * 140));
-    io.disconnect();
-  }, { threshold: 0.2 });
+  if (reduce) {
+    words.forEach(show);
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      words.forEach((word, i) => setTimeout(() => show(word), 300 + i * 140));
+      io.disconnect();
+    },
+    { threshold: 0.2 },
+  );
   io.observe(cloud);
 }

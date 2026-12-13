@@ -1,0 +1,7 @@
+dist/
+node_modules/
+.astro/
+package-lock.json
+# Fichiers .astro exclus : le plugin Prettier pour Astro ajoute des espaces dans les éléments inline,
+# ce qui change le rendu (soulignements, séparateurs). Ils restent formatés à la main.
+*.astro

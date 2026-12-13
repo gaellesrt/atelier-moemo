@@ -1,4 +1,21 @@
 /* Pied de page. */
-.footer { color: var(--white); background: var(--dark); padding: 32px var(--gutter); border-top: 1px solid color-mix(in srgb, var(--white) 14%, transparent); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-.footer img { height: 22px; width: auto; display: block; }
-.footer div { font-size: 13px; color: var(--grey-light); }
+.footer {
+  color: var(--white);
+  background: var(--dark);
+  padding: 32px var(--gutter);
+  border-top: 1px solid color-mix(in srgb, var(--white) 14%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer img {
+  height: 22px;
+  width: auto;
+  display: block;
+}
+.footer div {
+  font-size: 13px;
+  color: var(--grey-light);
+}

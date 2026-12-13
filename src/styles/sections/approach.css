@@ -1,9 +1,56 @@
 /* Approche : étapes dessinées et plume. */
-.pin-wrap { position: relative; }
-.approach-panel { position: relative; display: flex; flex-direction: column; gap: 16px; flex: 1 1 340px; min-width: 0; max-width: 480px; padding: clamp(16px, 3vw, 32px); }
-.step { display: grid; grid-template-columns: clamp(64px, 30%, 128px) minmax(0, 1fr); column-gap: clamp(20px, 4vw, 48px); align-items: center; }
-.step-pic { height: 112px; width: 100%; display: flex; align-items: center; justify-content: center; }
-.step-pic svg { overflow: visible; display: block; max-width: 100%; height: auto; }
-.step-label { font-size: 18px; line-height: 1.6; color: var(--text); text-wrap: pretty; }
-.step-label strong { font-weight: 700; color: var(--ink); }
-.pen { position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--violet-bright); pointer-events: none; opacity: 0; transition: opacity .4s ease; z-index: 2; }
+.pin-wrap {
+  position: relative;
+}
+.approach-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1 1 340px;
+  min-width: 0;
+  max-width: 480px;
+  padding: clamp(16px, 3vw, 32px);
+}
+.step {
+  display: grid;
+  grid-template-columns: clamp(64px, 30%, 128px) minmax(0, 1fr);
+  column-gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+}
+.step-pic {
+  height: 112px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step-pic svg {
+  overflow: visible;
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.step-label {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text);
+  text-wrap: pretty;
+}
+.step-label strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+.pen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--violet-bright);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 2;
+}

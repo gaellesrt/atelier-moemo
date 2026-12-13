@@ -1,6 +1,29 @@
 /* Le problème : nuage de mots. */
-.cloud-panel { flex: 1 1 380px; min-width: 0; padding: 48px; }
-.cloud { position: relative; width: 100%; aspect-ratio: 100 / 74; container-type: inline-size; font-family: var(--font-title); line-height: 1; }
-.cloud span { position: absolute; white-space: nowrap; letter-spacing: -.02em; font-weight: 300; color: var(--text); animation: floaty var(--d) ease-in-out infinite var(--dl); }
-.cloud .w-violet { color: var(--violet); font-weight: 400; }
-.cloud .w-ink { color: var(--ink); }
+.cloud-panel {
+  flex: 1 1 380px;
+  min-width: 0;
+  padding: 48px;
+}
+.cloud {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100 / 74;
+  container-type: inline-size;
+  font-family: var(--font-title);
+  line-height: 1;
+}
+.cloud span {
+  position: absolute;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  font-weight: 300;
+  color: var(--text);
+  animation: floaty var(--d) ease-in-out infinite var(--dl);
+}
+.cloud .w-violet {
+  color: var(--violet);
+  font-weight: 400;
+}
+.cloud .w-ink {
+  color: var(--ink);
+}

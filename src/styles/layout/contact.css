@@ -1,8 +1,41 @@
 /* Contact final. */
-.contact { position: relative; padding: clamp(80px, 10vw, 120px) var(--gutter) clamp(100px, 12vw, 150px); }
-.contact .container { max-width: 900px; text-align: center; }
-.next-move { margin: 0; font-family: var(--font-title); font-size: clamp(40px, 5.6vw, 80px); line-height: 1; letter-spacing: -.03em; color: var(--white); text-wrap: balance; }
-.contact h2 { font-family: var(--font-title); font-weight: 300; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4; letter-spacing: -.01em; margin: 28px auto 0; color: var(--white); max-width: 760px; text-wrap: balance; }
-.contact .btn-light { margin-top: 48px; }
-.contact .small { font-size: 15px; margin-top: 28px; color: var(--grey-light); }
-.contact .small .link { color: var(--white); font-weight: 700; }
+.contact {
+  position: relative;
+  padding: clamp(80px, 10vw, 120px) var(--gutter) clamp(100px, 12vw, 150px);
+}
+.contact .container {
+  max-width: 900px;
+  text-align: center;
+}
+.next-move {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(40px, 5.6vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  text-wrap: balance;
+}
+.contact h2 {
+  font-family: var(--font-title);
+  font-weight: 300;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  margin: 28px auto 0;
+  color: var(--white);
+  max-width: 760px;
+  text-wrap: balance;
+}
+.contact .btn-light {
+  margin-top: 48px;
+}
+.contact .small {
+  font-size: 15px;
+  margin-top: 28px;
+  color: var(--grey-light);
+}
+.contact .small .link {
+  color: var(--white);
+  font-weight: 700;
+}

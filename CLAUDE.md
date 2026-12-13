@@ -18,6 +18,7 @@ npm run dev       # http://localhost:4321
 npm run build     # génère dist/ ; doit passer sans erreur avant toute PR
 npm run preview   # sert dist/
 npm run check     # contrôle de types (@astrojs/check en devDependency, même commande qu'en CI)
+npm run format    # formate TS, CSS, JSON, Markdown, YAML (Prettier) ; la CI vérifie avec format:check
 ```
 
 Pas de suite de tests. Vérifier visuellement : desktop 1280 px, mobile 390 px, `prefers-reduced-motion`, et JavaScript désactivé.
@@ -32,7 +33,7 @@ Voir la section **Structure** du `README.md` (source unique, à tenir à jour à
 - **Voix :** « moemo » pour la marque, « Gaëlle » pour la personne. Pas de « nous » / « we » pour désigner Gaëlle seule.
 - **Typo :** Nunito (titres, graisses fines 300/400) et Manrope (texte). Pas de serif, sauf exception validée : les témoignages de la page Services (feuilles « papier », Georgia via `--font-quote`). Polices hébergées dans le site via Fontsource (importées dans `layouts/Base.astro`) : ne pas réintroduire Google Fonts (vitesse, RGPD). Une nouvelle graisse = un nouvel import.
 - **Couleurs :** utiliser les variables de `styles/tokens.css` (`--violet` `#6B28E0`, `--violet-bright` `#8F48FF`, `--cream` `#FFFCF8`, `--dark` `#0E0E12`…), jamais une nouvelle valeur en dur (une nuance transparente = `color-mix()` sur un token).
-- **Italique violet :** réservé au mot *contexte* / *context*. Seule exception validée : « une heure. » dans le titre de la page Services.
+- **Italique violet :** réservé au mot _contexte_ / _context_. Seule exception validée : « une heure. » dans le titre de la page Services.
 - **Animations :** déclenchées au scroll uniquement. Aucun effet au pointeur (pas de magnétisme, d'inclinaison, de parallaxe souris).
 - **`prefers-reduced-motion` :** couper toutes les animations et afficher les états finaux.
 - **Liens externes :** soulignés violet `#8F48FF` + « ↗ », `target="_blank" rel="noopener"`.
@@ -61,6 +62,7 @@ Voir la section **Structure** du `README.md` (source unique, à tenir à jour à
 
 ## Conventions
 
+- Les fichiers `.astro` ne passent pas par Prettier (son plugin Astro ajoute des espaces dans les éléments inline et change le rendu) : les formater à la main, dans le style existant.
 - Le JS cible uniquement des attributs `data-*`, jamais des classes CSS : renommer une classe ne doit rien casser côté script.
 - Le markup vit dans les composants ; le JS l'anime mais ne le crée pas.
 - Textes des commits, PR et commentaires de code en français.

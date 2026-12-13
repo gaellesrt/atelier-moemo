@@ -10,7 +10,16 @@ export const en: UI = {
     servicesDesc:
       'From light-touch to fully engaged: mentoring, newsletter, videos, team training, domain workshops and missions with Gaëlle Seret.',
   },
-  nav: { approach: 'Approach', services: 'Services', about: 'About', home: 'Home', langLabel: 'Langue / Language', mainLabel: 'Main navigation', skip: 'Skip to content', logoLabel: 'moemo — home' },
+  nav: {
+    approach: 'Approach',
+    services: 'Services',
+    about: 'About',
+    home: 'Home',
+    langLabel: 'Langue / Language',
+    mainLabel: 'Main navigation',
+    skip: 'Skip to content',
+    logoLabel: 'moemo — home',
+  },
   cta: 'Book a mentoring session',
   notFound: {
     title: 'Page not found',
@@ -94,11 +103,11 @@ export const en: UI = {
     bank: 'a European banking group',
     quotes: [
       {
-        text: "Gaëlle has what few people have: she masters governance, product, data and business, and above all how they fit together. She never starts from a solution. She starts from the business and, with a remarkable rigor that is never purely technical, works her way down from strategic priorities to data foundations. That breadth of perspective makes her a demanding counterpart who challenges my approaches and opens me up to new ways of thinking. I always come away having grown. And she is a real pleasure to work with, she has so much energy.",
+        text: 'Gaëlle has what few people have: she masters governance, product, data and business, and above all how they fit together. She never starts from a solution. She starts from the business and, with a remarkable rigor that is never purely technical, works her way down from strategic priorities to data foundations. That breadth of perspective makes her a demanding counterpart who challenges my approaches and opens me up to new ways of thinking. I always come away having grown. And she is a real pleasure to work with, she has so much energy.',
         by: 'VP Data',
       },
       {
-        text: "Gaëlle played a decisive role in the launch of our solution. Creative, full of ideas and rigorous, she always found a way through the problems we ran into. Her analytical mind saved the whole team time.",
+        text: 'Gaëlle played a decisive role in the launch of our solution. Creative, full of ideas and rigorous, she always found a way through the problems we ran into. Her analytical mind saved the whole team time.',
         by: 'Co-founder & CFO',
       },
     ],
@@ -124,12 +133,43 @@ export const en: UI = {
       { name: 'As a team', level: 'Medium commitment' },
       { name: 'In your context', level: 'Deep commitment' },
     ],
-    s01: { title: 'Find inspiration', text: 'Clean Data Architecture, the newsletter: analysis and field notes on data architecture and organization.', cta: 'Read on Substack' },
-    s02: { title: 'Learn at your own pace', text: 'Videos on Domain-Driven Design for data organizations, at your own pace.', cta: 'Watch on YouTube' },
-    s03: { title: 'Train your team', text: 'Training for data and product teams.', duration: '4 h to 1 week', tags: ['Computational federated governance', 'Data product management', 'Domain-Driven Design'] },
-    s04: { title: 'Structure your domains', text: 'Workshops to clarify your domains.', duration: '4 h per domain', tags: ['Ubiquitous language', 'Event storming', 'Domain mapping'] },
-    s05: { title: 'Structure your organization', text: 'Organizing the company around its domains.', duration: 'Half a day · dedicated focus', tags: ['Data and product coherence', 'Leadership support'] },
-    s06: { title: 'Transform your practices', text: 'An individual contributor embedded in your teams, to transform your product and data practices.', example: 'Staff' },
-    s07: { title: 'Lead the transition', text: 'An interim manager to shape the vision with you, train your team and build what comes next.', example: 'Head of' },
+    s01: {
+      title: 'Find inspiration',
+      text: 'Clean Data Architecture, the newsletter: analysis and field notes on data architecture and organization.',
+      cta: 'Read on Substack',
+    },
+    s02: {
+      title: 'Learn at your own pace',
+      text: 'Videos on Domain-Driven Design for data organizations, at your own pace.',
+      cta: 'Watch on YouTube',
+    },
+    s03: {
+      title: 'Train your team',
+      text: 'Training for data and product teams.',
+      duration: '4 h to 1 week',
+      tags: ['Computational federated governance', 'Data product management', 'Domain-Driven Design'],
+    },
+    s04: {
+      title: 'Structure your domains',
+      text: 'Workshops to clarify your domains.',
+      duration: '4 h per domain',
+      tags: ['Ubiquitous language', 'Event storming', 'Domain mapping'],
+    },
+    s05: {
+      title: 'Structure your organization',
+      text: 'Organizing the company around its domains.',
+      duration: 'Half a day · dedicated focus',
+      tags: ['Data and product coherence', 'Leadership support'],
+    },
+    s06: {
+      title: 'Transform your practices',
+      text: 'An individual contributor embedded in your teams, to transform your product and data practices.',
+      example: 'Staff',
+    },
+    s07: {
+      title: 'Lead the transition',
+      text: 'An interim manager to shape the vision with you, train your team and build what comes next.',
+      example: 'Head of',
+    },
   },
 };

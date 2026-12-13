@@ -64,7 +64,12 @@ export function initHand(reduce: boolean) {
       label.style.opacity = '0';
       label.style.transform = 'translateY(8px)';
       const fadeStart = stepStart + (stepEnd - stepStart) * 0.25;
-      timeline.push({ kind: 'fade', el: label, start: fadeStart, end: fadeStart + Math.max(400, (stepEnd - stepStart) * 0.6) });
+      timeline.push({
+        kind: 'fade',
+        el: label,
+        start: fadeStart,
+        end: fadeStart + Math.max(400, (stepEnd - stepStart) * 0.6),
+      });
     }
     cursor += GAP_STEP;
   }
@@ -75,11 +80,14 @@ export function initHand(reduce: boolean) {
   const alignDots = () => {
     const firstPic = steps[0]?.querySelector<HTMLElement>('[data-step-pic]');
     if (!firstPic) return;
-    const x = ((firstPic.offsetLeft + firstPic.offsetWidth / 2 - DOT_GRID / 2) % DOT_GRID + DOT_GRID) % DOT_GRID;
+    const x = (((firstPic.offsetLeft + firstPic.offsetWidth / 2 - DOT_GRID / 2) % DOT_GRID) + DOT_GRID) % DOT_GRID;
     box.style.backgroundPosition = `${x.toFixed(1)}px -${DOT_GRID / 2}px`;
   };
 
-  let pinned = false, anchorOffset = 0, stickyTop = 0, pinOffset = 0;
+  let pinned = false,
+    anchorOffset = 0,
+    stickyTop = 0,
+    pinOffset = 0;
   const fitPin = () => {
     if (!pin || !space) return;
     pin.style.position = 'relative';
@@ -98,7 +106,8 @@ export function initHand(reduce: boolean) {
   };
 
   // 3. Rendu d'un instant du dessin, et position de la plume sur le trait en cours.
-  let penX = 0, penY = 0;
+  let penX = 0,
+    penY = 0;
   const render = (time: number) => {
     let active: { segment: Segment; eased: number } | null = null;
     for (const segment of timeline) {
@@ -125,11 +134,13 @@ export function initHand(reduce: boolean) {
         const point = segment.el.getPointAtLength(segment.length * eased);
         if (toScreen) {
           const onScreen = new DOMPoint(point.x, point.y).matrixTransform(toScreen);
-          penX = onScreen.x - boxRect.left; penY = onScreen.y - boxRect.top;
+          penX = onScreen.x - boxRect.left;
+          penY = onScreen.y - boxRect.top;
         }
       } else {
         const r = segment.el.getBoundingClientRect();
-        penX = r.left + r.width / 2 - boxRect.left; penY = r.top + r.height / 2 - boxRect.top;
+        penX = r.left + r.width / 2 - boxRect.left;
+        penY = r.top + r.height / 2 - boxRect.top;
       }
     }
     pen.style.transform = `translate(${(penX - PEN_RADIUS).toFixed(1)}px,${(penY - PEN_RADIUS).toFixed(1)}px)`;
@@ -151,30 +162,49 @@ export function initHand(reduce: boolean) {
     return clamp((vh * 0.5 - anchorTop) / (vh * 0.6)) * totalDuration;
   };
 
-  const relayout = () => { fitPin(); alignDots(); };
+  const relayout = () => {
+    fitPin();
+    alignDots();
+  };
   relayout();
   window.addEventListener('resize', relayout);
   // Les polices changent la hauteur des blocs : on recalcule une fois qu'elles sont chargées.
   document.fonts?.ready.then(relayout);
 
-  if (reduce) { render(totalDuration); return; }
+  if (reduce) {
+    render(totalDuration);
+    return;
+  }
 
   // 5. Boucle d'animation : tourne seulement quand la section est proche de l'écran,
   // et s'arrête dès que le dessin a rattrapé le scroll.
-  let current = -1, near = false, running = false;
+  let current = -1,
+    near = false,
+    running = false;
   const tick = () => {
     const goal = scrollToTime();
     const next = current < 0 ? goal : current + (goal - current) * FOLLOW;
     const moving = Math.abs(next - current) > 0.3;
-    if (moving) { current = Math.abs(goal - next) < 0.5 ? goal : next; render(current); }
+    if (moving) {
+      current = Math.abs(goal - next) < 0.5 ? goal : next;
+      render(current);
+    }
     running = near && moving;
     if (running) requestAnimationFrame(tick);
   };
-  const wake = () => { if (near && !running) { running = true; requestAnimationFrame(tick); } };
-  new IntersectionObserver((entries) => {
-    near = entries.some((e) => e.isIntersecting);
-    wake();
-  }, { rootMargin: '50% 0px' }).observe(pin?.parentElement || box);
+  const wake = () => {
+    if (near && !running) {
+      running = true;
+      requestAnimationFrame(tick);
+    }
+  };
+  new IntersectionObserver(
+    (entries) => {
+      near = entries.some((e) => e.isIntersecting);
+      wake();
+    },
+    { rootMargin: '50% 0px' },
+  ).observe(pin?.parentElement || box);
   window.addEventListener('scroll', wake, { passive: true });
   window.addEventListener('resize', wake);
   wake();

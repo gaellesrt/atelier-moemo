@@ -8,7 +8,16 @@ export const fr = {
     servicesDesc:
       "Du plus léger au plus engagé : mentoring, newsletter, vidéos, formations d'équipe, ateliers de domaines et missions avec Gaëlle Seret.",
   },
-  nav: { approach: 'Approche', services: 'Services', about: 'À propos', home: 'Accueil', langLabel: 'Langue / Language', mainLabel: 'Navigation principale', skip: 'Aller au contenu', logoLabel: 'moemo — accueil' },
+  nav: {
+    approach: 'Approche',
+    services: 'Services',
+    about: 'À propos',
+    home: 'Accueil',
+    langLabel: 'Langue / Language',
+    mainLabel: 'Navigation principale',
+    skip: 'Aller au contenu',
+    logoLabel: 'moemo — accueil',
+  },
   cta: 'Réserver un mentoring',
   notFound: {
     title: 'Page introuvable',
@@ -30,7 +39,8 @@ export const fr = {
     titleCtx: 'contexte',
     text: 'Chaque domaine utilise ses propres mots, métriques et représentations.',
     kpi: '45 %',
-    kpiLabel: 'des organisations citent des définitions et formats de données incohérents parmi les freins à une donnée de qualité',
+    kpiLabel:
+      'des organisations citent des définitions et formats de données incohérents parmi les freins à une donnée de qualité',
     words: {
       silos: 'Silos',
       friction: 'Friction',
@@ -122,13 +132,44 @@ export const fr = {
       { name: 'En équipe', level: 'Engagement moyen' },
       { name: 'Dans votre contexte', level: 'Engagement fort' },
     ],
-    s01: { title: "Chercher l'inspiration", text: "Clean Data Architecture, la newsletter : analyses et retours de terrain sur l'architecture et l'organisation des données.", cta: 'Lire sur Substack' },
-    s02: { title: 'Se former en autonomie', text: 'Des vidéos sur le Domain-Driven Design appliqué aux organisations data, à suivre à votre rythme.', cta: 'Voir la chaîne YouTube' },
-    s03: { title: 'Former son équipe', text: 'Des formations pour les équipes data et produit.', duration: '4 h à 1 semaine', tags: ['Computational federated governance', 'Data product management', 'Domain-Driven Design'] },
-    s04: { title: 'Structurer ses domaines', text: 'Des ateliers pour clarifier vos domaines.', duration: '4 h par domaine', tags: ['Ubiquitous language', 'Event storming', 'Domain mapping'] },
-    s05: { title: 'Structurer son organisation', text: "Organiser l'entreprise autour de ses domaines.", duration: '½ journée · focus dédié', tags: ['Cohérence data et produit', 'Accompagnement des leaders'] },
-    s06: { title: 'Transformer ses pratiques', text: 'Un contributeur individuel intégré à vos équipes, pour transformer vos pratiques produit et data.', example: 'Staff' },
-    s07: { title: 'Piloter la transition', text: 'Une manager de transition pour travailler la vision avec vous, former votre équipe et construire la suite.', example: 'Head of' },
+    s01: {
+      title: "Chercher l'inspiration",
+      text: "Clean Data Architecture, la newsletter : analyses et retours de terrain sur l'architecture et l'organisation des données.",
+      cta: 'Lire sur Substack',
+    },
+    s02: {
+      title: 'Se former en autonomie',
+      text: 'Des vidéos sur le Domain-Driven Design appliqué aux organisations data, à suivre à votre rythme.',
+      cta: 'Voir la chaîne YouTube',
+    },
+    s03: {
+      title: 'Former son équipe',
+      text: 'Des formations pour les équipes data et produit.',
+      duration: '4 h à 1 semaine',
+      tags: ['Computational federated governance', 'Data product management', 'Domain-Driven Design'],
+    },
+    s04: {
+      title: 'Structurer ses domaines',
+      text: 'Des ateliers pour clarifier vos domaines.',
+      duration: '4 h par domaine',
+      tags: ['Ubiquitous language', 'Event storming', 'Domain mapping'],
+    },
+    s05: {
+      title: 'Structurer son organisation',
+      text: "Organiser l'entreprise autour de ses domaines.",
+      duration: '½ journée · focus dédié',
+      tags: ['Cohérence data et produit', 'Accompagnement des leaders'],
+    },
+    s06: {
+      title: 'Transformer ses pratiques',
+      text: 'Un contributeur individuel intégré à vos équipes, pour transformer vos pratiques produit et data.',
+      example: 'Staff',
+    },
+    s07: {
+      title: 'Piloter la transition',
+      text: 'Une manager de transition pour travailler la vision avec vous, former votre équipe et construire la suite.',
+      example: 'Head of',
+    },
   },
 };
 
