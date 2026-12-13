@@ -51,12 +51,12 @@ export const fr = {
     p1: 'Comme une pratique vivante pour clarifier les domaines, aligner les équipes et rendre la donnée réellement exploitable.',
     p2: 'moemo transforme des architectures complexes en contextes partagés et actionnables.',
     kpiLabel: 'flux non gouvernés devenus data products',
-    steps: [
-      ['Clarifier', 'les domaines'],
-      ['Relier', 'les équipes'],
-      ['Partager', 'un langage commun'],
-      ['Agir', 'avec une donnée exploitable'],
-    ],
+    steps: {
+      clarify: { verb: 'Clarifier', rest: 'les domaines' },
+      connect: { verb: 'Relier', rest: 'les équipes' },
+      share: { verb: 'Partager', rest: 'un langage commun' },
+      act: { verb: 'Agir', rest: 'avec une donnée exploitable' },
+    },
   },
   services: {
     eyebrow: 'Services',

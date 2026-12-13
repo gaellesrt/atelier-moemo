@@ -1,9 +1,9 @@
 // Apparition des éléments [data-reveal] à leur entrée dans l'écran, en cascade.
-import { $$, show, hasIO } from './utils';
+import { $$, show } from './utils';
 
 export function initReveal(reduce: boolean) {
   const reveals = $$<HTMLElement>('[data-reveal]');
-  if (reduce || !hasIO()) reveals.forEach(show);
+  if (reduce) reveals.forEach(show);
   else {
     const io = new IntersectionObserver((entries) => {
       let i = 0;

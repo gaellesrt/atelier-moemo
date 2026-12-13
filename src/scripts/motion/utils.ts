@@ -9,4 +9,3 @@ export const $$ = <T extends Element = HTMLElement>(q: string, root: ParentNode 
 
 /** Affiche un élément masqué au départ (voir `.js [data-reveal]` dans global.css). */
 export const show = (el: HTMLElement) => el.classList.add('is-in');
-export const hasIO = () => 'IntersectionObserver' in window;

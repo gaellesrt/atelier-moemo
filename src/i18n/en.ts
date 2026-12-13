@@ -53,12 +53,12 @@ export const en: UI = {
     p1: 'As a living practice to clarify domains, align teams and make data truly usable.',
     p2: 'moemo turns complex architectures into shared, actionable contexts.',
     kpiLabel: 'ungoverned flows turned into data products',
-    steps: [
-      ['Clarify', 'domains'],
-      ['Connect', 'teams'],
-      ['Share', 'a common language'],
-      ['Act', 'on usable data'],
-    ],
+    steps: {
+      clarify: { verb: 'Clarify', rest: 'domains' },
+      connect: { verb: 'Connect', rest: 'teams' },
+      share: { verb: 'Share', rest: 'a common language' },
+      act: { verb: 'Act', rest: 'on usable data' },
+    },
   },
   services: {
     eyebrow: 'Services',

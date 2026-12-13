@@ -32,13 +32,15 @@ Pas de suite de tests. Vérifier visuellement : desktop 1280 px, mobile 390 px, 
 | `src/config/brand.ts` | Identité de marque commune aux deux langues (nom, fondatrice, e-mail, tagline). |
 | `src/data/` | Données affichées indépendantes de la langue : clients (`clients.ts`), chiffres et sources (`kpis.ts`). |
 | `src/data/services.ts` | Structure du parcours Services : étapes, cartes, type de chaque carte. |
+| `src/data/approach.ts` | Identifiants et ordre des étapes de l'Approche (textes dans i18n, pictos dans `components/step-art/`). |
 | `src/pages/` | Points d'entrée par langue (une ligne chacun) et 404 bilingue non indexée. |
 | `src/views/` | Pages complètes : `HomeView`, `ServicesView`. Assemblent les sections, sans markup propre ou presque. |
 | `src/layouts/Base.astro` | Gabarit commun : polices, styles globaux, assemblage des composants de `layout/`. |
 | `src/components/layout/` | Morceaux du gabarit : `Head` (+ `Seo`, `OrgSchema`, `LangPreference`), `Backdrop`, `Header` (+ `LangSwitch`), `Contact`, `Footer`. |
 | `src/components/sections/` | Une section de page = un composant (`home/`, `services/`). |
-| `src/components/*.astro` | Briques réutilisées : `Kpi`, `MentorCard` (variantes `panel` / `big`), `ServiceCard` (variantes par type), `StepArt` (pictos de l'Approche). |
+| `src/components/*.astro` | Briques réutilisées : `Kpi`, `MentorCard` (variantes `panel` / `big`), `ServiceCard` (variantes par type), `StepArt` (choisit le picto d'une étape ; un fichier par picto dans `step-art/`). |
 | `src/config/storage.ts` | Clés `localStorage` / `sessionStorage`. |
+| `src/config/breakpoints.ts` | Points de rupture utilisés par le JS (à garder synchronisés avec les `@media` du CSS). |
 | `src/styles/global.css` | Tokens (en tête) puis styles par bloc. |
 | `src/scripts/motion/` | Effets au scroll, un module par effet : `backdrop` (halos, passage au noir, progression), `reveal`, `cloud`, `hand` (dessin de l'Approche) ; `index.ts` les lance. |
 | `public/assets/` | Logos SVG, favicon, icônes, photo, image OG. |
@@ -81,4 +83,6 @@ Pas de suite de tests. Vérifier visuellement : desktop 1280 px, mobile 390 px, 
 
 ## Conventions
 
+- Le JS cible uniquement des attributs `data-*`, jamais des classes CSS : renommer une classe ne doit rien casser côté script.
+- Le markup vit dans les composants ; le JS l'anime mais ne le crée pas.
 - Textes des commits, PR et commentaires de code en français.

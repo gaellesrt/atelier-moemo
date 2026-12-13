@@ -3,6 +3,7 @@
 import Kpi from '../../Kpi.astro';
 import StepArt from '../../StepArt.astro';
 import { KPIS } from '../../../data/kpis';
+import { APPROACH_STEPS } from '../../../data/approach';
 import { ui, type Lang } from '../../../i18n';
 
 interface Props {
@@ -22,12 +23,13 @@ const t = ui[lang];
         <Kpi {...KPIS.governedFlows} label={t.approach.kpiLabel} />
       </div>
       <div class="approach-panel dots" data-reveal data-handbox>
-        {t.approach.steps.map(([verb, rest], i) => (
-          <div class="step">
-            <div class="step-pic" aria-hidden="true"><StepArt i={i} /></div>
-            <div class="step-label"><strong>{verb}</strong> {rest}</div>
+        {APPROACH_STEPS.map((step) => (
+          <div class="step" data-step>
+            <div class="step-pic" data-step-pic aria-hidden="true"><StepArt step={step} /></div>
+            <div class="step-label" data-step-label><strong>{t.approach.steps[step].verb}</strong> {t.approach.steps[step].rest}</div>
           </div>
         ))}
+        <div class="pen" data-pen aria-hidden="true"></div>
       </div>
     </div>
   </div>
