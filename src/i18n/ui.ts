@@ -16,7 +16,7 @@ const fr = {
     homeTitle: 'moemo — Context in motion',
     servicesTitle: 'Services — moemo',
     homeDesc:
-      'Nous aidons les organisations data à créer un langage partagé entre métiers, tech et données. Mentoring, formations et accompagnement en Domain-Driven Design.',
+      'moemo aide les organisations data à créer un langage partagé entre métiers, tech et données. Mentoring, formations et accompagnement en Domain-Driven Design.',
     servicesDesc:
       "Du plus léger au plus engagé : mentoring, newsletter, vidéos, formations d'équipe, ateliers de domaines et missions avec Gaëlle Seret.",
   },
@@ -32,8 +32,8 @@ const fr = {
     titleCtx: 'contexte',
     titleB: ' durablement',
     titleFull: 'Maîtriser votre contexte durablement.',
-    sub: 'Nous aidons les organisations data à créer un langage partagé entre métiers, tech et données.',
-    explore: 'Explorer nos services',
+    sub: 'moemo aide les organisations data à créer un langage partagé entre métiers, tech et données.',
+    explore: 'Explorer les services',
   },
   problem: {
     eyebrow: 'Le problème',
@@ -54,7 +54,7 @@ const fr = {
     },
   },
   approach: {
-    eyebrow: 'Notre approche',
+    eyebrow: "L'approche moemo",
     title: "Le Domain-Driven Design comme outil d'alignement.",
     titleB: 'Pas comme un cadre théorique.',
     p1: 'Comme une pratique vivante pour clarifier les domaines, aligner les équipes et rendre la donnée réellement exploitable.',
@@ -90,7 +90,7 @@ const fr = {
     kpiLabel: 'lecteurs dans 97 pays',
   },
   trust: {
-    eyebrow: 'Ils nous font confiance',
+    eyebrow: 'Ils travaillent avec Gaëlle',
     pernod: 'directions financières alignées sur un même domaine',
     lbc: 'domaines structurés et un modèle opérationnel',
     ima: 'livre blanc, accessible ici',
@@ -145,7 +145,7 @@ const en: UI = {
     homeTitle: 'moemo — Context in motion',
     servicesTitle: 'Services — moemo',
     homeDesc:
-      'We help data organizations build a shared language between business, tech and data. Mentoring, training and Domain-Driven Design support.',
+      'moemo helps data organizations build a shared language between business, tech and data. Mentoring, training and Domain-Driven Design support.',
     servicesDesc:
       'From light-touch to fully engaged: mentoring, newsletter, videos, team training, domain workshops and missions with Gaëlle Seret.',
   },
@@ -161,8 +161,8 @@ const en: UI = {
     titleCtx: 'context',
     titleB: ' for the long run',
     titleFull: 'Master your context for the long run.',
-    sub: 'We help data organizations build a shared language between business, tech and data.',
-    explore: 'Explore our services',
+    sub: 'moemo helps data organizations build a shared language between business, tech and data.',
+    explore: 'Explore the services',
   },
   problem: {
     eyebrow: 'The problem',
@@ -183,7 +183,7 @@ const en: UI = {
     },
   },
   approach: {
-    eyebrow: 'Our approach',
+    eyebrow: 'The moemo approach',
     title: 'Domain-Driven Design as an alignment tool.',
     titleB: 'Not as a theoretical framework.',
     p1: 'As a living practice to clarify domains, align teams and make data truly usable.',
